@@ -33,7 +33,25 @@
   button.quiet.danger { color: var(--cinnabar); }
   .spacer { flex: 1; }
   .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; box-shadow: 0 0 0 1px rgba(0,0,0,.15) inset; }
-  main { flex: 1; display: grid; grid-template-columns: 250px 1fr 380px; min-height: 0; }
+  main { flex: 1; display: grid; grid-template-columns: 270px 1fr; min-height: 0; }
+  header #search { width: 260px; }
+  header .book { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .menu { position: relative; }
+  .menu summary { list-style: none; cursor: pointer; border: 1px solid #cfc8bf; background: #fff; border-radius: 4px; padding: 6px 12px; min-height: 32px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary::after { content: " \25BE"; color: var(--muted); }
+  .menu-body { position: absolute; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #d3cdc5; border-radius: 6px; box-shadow: 0 8px 24px rgba(35,27,25,.12); padding: 6px; width: 290px; z-index: 5; display: grid; gap: 2px; }
+  .menu-body button { border: 0; text-align: left; padding: 8px 10px; border-radius: 4px; }
+  .menu-body button:hover { background: var(--stone); }
+  .menu-body small { display: block; color: var(--muted); font-size: 13px; }
+  #center { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  #panes { display: flex; gap: 22px; padding: 0 40px; border-bottom: 1px solid var(--stone-2); }
+  #panes button { border: 0; border-radius: 0; background: none; padding: 12px 0 10px; color: var(--muted); border-bottom: 2px solid transparent; }
+  #panes button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--cinnabar); font-weight: 700; }
+  #peek { position: absolute; right: 16px; top: 16px; width: 300px; background: var(--stone); color: var(--ink); border-radius: 6px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  #peek h3 { margin: 0; font: 22px var(--display); }
+  #peek p { margin: 6px 0 10px; }
+  #peek .row { display: flex; gap: 8px; }
 
   /* side list */
   #side { border-right: 1px solid var(--stone-2); display: flex; flex-direction: column; min-height: 0; }
@@ -75,34 +93,38 @@
   .node.tree text { font-size: 13px; }
   .node.tree.sel text:not(.sub) { font: 16px var(--display); }
   .edge-label { font: 10.5px var(--ui); fill: #eadbb8; pointer-events: none; paint-order: stroke; stroke: var(--lacquer-deep); stroke-width: 3px; }
-  #graphTools { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: rgba(54,16,14,.88); color: #F3E9DA; border: 1px solid rgba(201,162,74,.4); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+  #graphWrap { flex: 1; }
+  #graphTools { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; background: rgba(54,16,14,.9); color: #F3E9DA; border: 1px solid rgba(201,162,74,.35); border-radius: 6px; padding: 7px 12px; font-size: 13px; }
+  #webOnly { display: contents; }
   #graphTools select, #graphTools button { background: transparent; color: #F3E9DA; border-color: rgba(201,162,74,.5); min-height: 28px; padding: 3px 8px; }
   #graphTools option { color: var(--ink); }
-  #legend { position: absolute; right: 12px; top: 12px; background: rgba(54,16,14,.88); border: 1px solid rgba(201,162,74,.4); border-radius: 6px; padding: 8px 12px; color: #F3E9DA; font-size: 13px; }
-  #legend div { display: flex; align-items: center; gap: 8px; }
-  #legend i { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
-  #legend p { margin: 6px 0 0; color: rgba(243,233,218,.6); font-size: 12px; }
+  #legend { margin-left: auto; display: flex; gap: 12px; flex-wrap: wrap; color: rgba(243,233,218,.8); }
+  #legend span { display: inline-flex; align-items: center; gap: 5px; }
+  #legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
 
   /* detail */
-  #detail { border-left: 1px solid var(--stone-2); overflow: auto; padding: 18px 20px 28px; }
-  #detail h2 { margin: 0; font: 30px/1.15 var(--display); }
-  #detail .kind { color: var(--muted); margin: 4px 0 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  #detail { overflow: auto; padding: 28px 40px 60px; flex: 1; }
+  #detail > * { max-width: 780px; }
+  #detail h2 { margin: 0; font: 40px/1.1 var(--display); }
+  #detail .kind { color: var(--muted); margin: 6px 0 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 16px; }
   #detail .kind a { color: var(--muted); }
-  .summary { font-size: 16px; margin: 0 0 6px; max-width: 60ch; }
+  .summary { font-size: 18px; line-height: 1.55; margin: 0 0 8px; max-width: 62ch; }
   .notes { white-space: pre-wrap; color: var(--muted); margin: 6px 0; }
   .tags { display: flex; gap: 5px; flex-wrap: wrap; margin: 8px 0; }
   .tags span { background: var(--stone-2); border-radius: 3px; padding: 1px 7px; font-size: 13px; }
-  .actions { display: flex; gap: 8px; margin: 10px 0 4px; }
-  .cat { margin-top: 18px; }
-  .cat h3 { font: 17px var(--display); margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+  .actions { display: flex; gap: 8px; margin: 14px 0 4px; }
+  .timeline .rel { grid-template-columns: 70px 1fr; }
+  .cat { margin-top: 28px; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 36px; }
+  .cat h3 { font: 19px var(--display); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--stone-2); display: flex; align-items: center; gap: 8px; }
   .cat h3 i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
-  .rel { display: grid; grid-template-columns: 112px 1fr; gap: 4px 10px; padding: 4px 0; align-items: start; }
-  .rel .p { color: var(--muted); padding-top: 3px; }
-  .who { display: flex; flex-wrap: wrap; gap: 5px; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #d8d1c8; background: #fff; border-radius: 999px; padding: 2px 10px 2px 7px; cursor: pointer; min-height: 28px; font-size: 14px; }
-  .pill:hover { border-color: var(--ink); }
-  .pill em { color: var(--muted); font-size: 12.5px; }
-  .pill { text-align: left; }
+  .rel { display: grid; grid-template-columns: 120px 1fr; gap: 4px 12px; padding: 5px 0; align-items: baseline; }
+  .rel .p { color: var(--muted); }
+  .who { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .pill { display: inline-flex; align-items: baseline; gap: 6px; border: 0; background: none; padding: 0; min-height: 0; cursor: pointer; font-size: 16px; text-align: left; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(201,162,74,.7); text-underline-offset: 4px; }
+  .pill:hover { text-decoration-color: var(--cinnabar); }
+  .pill .dot { width: 8px; height: 8px; align-self: center; }
+  .pill em { color: var(--muted); font-size: 13.5px; text-decoration: none; display: inline-block; }
   #detail label, .edit h3 { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 12px 0 4px; }
   .edit h3 { font: 17px var(--display); color: var(--ink); margin-top: 22px; }
   #detail input[type=text], #detail select { width: 100%; }
@@ -122,9 +144,12 @@
   #toast.show { opacity: .95; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   @media (max-width: 960px) {
-    main { grid-template-columns: 1fr; grid-template-rows: 55vh auto; }
-    #side { display: none; }
-    #detail { border-left: 0; border-top: 1px solid var(--stone-2); }
+    main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    #side { max-height: 34vh; border-right: 0; border-bottom: 1px solid var(--stone-2); }
+    #panes { padding: 0 16px; }
+    #detail { padding: 20px 16px 40px; }
+    #detail h2 { font-size: 32px; }
+    header #search { width: 100%; order: 5; }
     #legend { display: none; }
   }
 </style>
@@ -132,17 +157,21 @@
 <body>
 <header>
   <h1 id="title">Flame and Bloom: Canon Web</h1>
-  <input id="search" type="search" aria-label="Search the canon" placeholder="Search the canon ( / )" style="width:240px">
-  <label for="asOf" class="muted">Canon as of</label>
-  <select id="asOf">
-    <option value="1">Book 1</option><option value="2">Book 2</option><option value="3">Book 3</option><option value="4">Book 4</option>
-    <option value="99" selected>Everything, with spoilers</option>
-  </select>
+  <input id="search" type="search" aria-label="Search the canon" placeholder="Search the canon ( / )">
+  <label class="book"><span>Canon as of</span>
+    <select id="asOf">
+      <option value="1">Book 1</option><option value="2">Book 2</option><option value="3">Book 3</option><option value="4">Book 4</option>
+      <option value="99" selected>All books (spoilers)</option>
+    </select></label>
   <span class="spacer"></span>
   <button class="primary" id="btnNew">New entry</button>
-  <button id="btnExport" title="Download canon.json to upload to your repo">Export canon.json</button>
-  <button id="btnImport">Import</button>
-  <button id="btnReset" title="Discard edits saved in this browser and reload the published canon.json">Reset to published</button>
+  <details class="menu"><summary>Backup</summary>
+    <div class="menu-body">
+      <button id="btnExport">Export canon.json<small>Download everything, to keep or upload to GitHub</small></button>
+      <button id="btnImport">Import a canon.json<small>Replace what's here with a saved file</small></button>
+      <button id="btnReset">Reset to published<small>Throw away browser edits and reload the repo's file</small></button>
+    </div>
+  </details>
   <input id="fileInput" type="file" accept="application/json,.json" hidden>
 </header>
 <main>
@@ -150,23 +179,29 @@
     <div id="tabs" role="group" aria-label="Show"></div>
     <nav id="list" aria-label="Entries"></nav>
   </div>
-  <section id="graphWrap">
-    <svg id="graph" role="img" aria-label="Web of connections"><g id="viewport"><g id="edges"></g><g id="edgeLabels"></g><g id="nodes"></g></g></svg>
-    <div id="legend"></div>
-    <div id="graphTools">
-      <label for="viewMode">View</label>
-      <select id="viewMode"><option value="web">Web</option><option value="tree">Family tree</option></select>
-      <label for="focus">Show</label>
-      <select id="focus">
-        <option value="1" selected>direct connections</option>
-        <option value="2">two steps out</option>
-        <option value="0">everything</option>
-      </select>
-      <label><input type="checkbox" id="showLabels"> name the links</label>
-      <button id="btnFit">Fit to view</button>
+  <section id="center">
+    <nav id="panes" role="tablist" aria-label="View">
+      <button role="tab" data-pane="profile" aria-selected="true">Profile</button>
+      <button role="tab" data-pane="web" aria-selected="false">Connections web</button>
+      <button role="tab" data-pane="tree" aria-selected="false">Family tree</button>
+    </nav>
+    <article id="detail"></article>
+    <div id="graphWrap" hidden>
+      <svg id="graph" role="img" aria-label="Web of connections"><g id="viewport"><g id="edges"></g><g id="edgeLabels"></g><g id="nodes"></g></g></svg>
+      <div id="graphTools">
+        <span id="webOnly"><label for="focus">Show</label>
+        <select id="focus">
+          <option value="1" selected>direct connections</option>
+          <option value="2">two steps out</option>
+          <option value="0">everything</option>
+        </select>
+        <label><input type="checkbox" id="showLabels"> name the links</label></span>
+        <button id="btnFit">Fit to view</button>
+        <span id="legend"></span>
+      </div>
+      <div id="peek" hidden></div>
     </div>
   </section>
-  <aside id="detail"></aside>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -225,7 +260,8 @@ const REL = {
 };
 const rel = (t) => REL[t] || { inv: t + " (other side)", cat: "ties" };
 
-let data, selected = null, tab = "people", query = "", editing = false, asOf = 99, mode = "web";
+let peekOn = false;
+let data, selected = null, tab = "people", query = "", editing = false, asOf = 99, mode = "web", pane = "profile";
 const linkOk = (l) => !l.book || l.book <= asOf;
 const entOk = (e) => !e.book || e.book <= asOf;
 const pos = {};
@@ -324,7 +360,9 @@ const pill = (o, note) => `<button type="button" class="pill" data-go="${o.id}">
 function renderDetail() {
   const e = selected && byId(selected);
   if (!e) {
-    $("#detail").innerHTML = `<div class="empty"><strong>Pick an entry</strong>Choose someone from the list or the web, or add a new entry.<br><br>${data.entities.length} entries and ${data.links.length} links so far.</div>`;
+    const starts = ["rhielle", "vestia", "ariadne", "koranos", "sparton"].map(byId).filter(Boolean);
+    $("#detail").innerHTML = `<div class="empty"><strong>Pick an entry</strong>Choose someone from the list, or start with ${starts.map(s => `<button type="button" class="pill" data-go="${s.id}">${esc(s.name)}</button>`).join(", ")}.<br><br>${data.entities.length} entries and ${data.links.length} connections so far.</div>`;
+    $("#detail").querySelectorAll("[data-go]").forEach(a => a.onclick = () => select(a.dataset.go));
     return;
   }
   const groupEnt = data.entities.find(x => x.name === e.group || x.name === "House " + e.group || x.id === (e.group || "").toLowerCase());
@@ -344,11 +382,11 @@ function renderDetail() {
     $("#detail").innerHTML = `${head}
       ${e.age != null ? `<p class="muted" style="margin:0 0 6px">${asOf <= 4 ? `Age ${e.age + asOf - 1} in Book ${asOf}` : `Age ${e.age} at the start of Book 1`}</p>` : ""}
       ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : `<p class="muted">No summary yet.</p>`}
-      ${(e.later || []).filter(x => x.book <= asOf).length ? `<div class="cat"><h3>Through the books</h3>${e.later.filter(x => x.book <= asOf).map(x => `<div class="rel"><span class="p">Book ${x.book}</span><span>${esc(x.text)}</span></div>`).join("")}</div>` : ""}
+      ${(e.later || []).filter(x => x.book <= asOf).length ? `<div class="cat timeline"><h3>Through the books</h3>${e.later.filter(x => x.book <= asOf).map(x => `<div class="rel"><span class="p">Book ${x.book}</span><span>${esc(x.text)}</span></div>`).join("")}</div>` : ""}
       ${e.notes ? `<p class="notes">${esc(e.notes)}</p>` : ""}
       ${(e.tags || []).length ? `<div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
       <div class="actions"><button type="button" id="btnEdit">Edit entry and links</button></div>
-      ${cats || `<p class="muted" style="margin-top:18px">No connections yet. Choose Edit to add one.</p>`}`;
+      ${cats ? `<div class="cats">${cats}</div>` : `<p class="muted" style="margin-top:18px">No connections yet. Choose Edit to add one.</p>`}`;
     $("#btnEdit").onclick = () => { editing = true; renderDetail(); };
   } else {
     renderEditor(e, head);
@@ -426,7 +464,7 @@ function softRefresh() { clearTimeout(softTimer); softTimer = setTimeout(() => {
 const svg = $("#graph");
 let sim = { running: false, alpha: 0 };
 function renderLegend() {
-  $("#legend").innerHTML = Object.values(CATS).map(c => `<div><i style="background:${c.color}"></i>${c.name}</div>`).join("") + `<p>Drag to pan, scroll to zoom.<br>Hover a name to trace its links.</p>`;
+  $("#legend").innerHTML = Object.values(CATS).map(c => `<span><i style="background:${c.color}"></i>${c.name}</span>`).join("");
 }
 function renderGraph(reheat = true) {
   const ids = visibleIds();
@@ -483,7 +521,8 @@ function renderTree() {
   const parentsOf = (id) => fam.filter(l => FAMILY_UP[l.type] && l.to === id).map(l => l.from).filter(p => p in gen);
   const childrenOf = (id) => fam.filter(l => FAMILY_UP[l.type] && l.from === id).map(l => l.to).filter(c => c in gen);
   const spousesOf = (id) => fam.filter(l => (l.type === "spouse of" || l.type === "secondary wife of" || l.type === "partner of") && (l.from === id || l.to === id)).map(l => l.from === id ? l.to : l.from).filter(s => s in gen && gen[s] === gen[id]);
-  const place = (row) => row.forEach((id, i) => xs[id] = (i - (row.length - 1) / 2) * 118);
+  const wOf = (id) => Math.max(104, byId(id).name.length * 7.6 + 26);
+  const place = (row) => { const total = row.reduce((s, id) => s + wOf(id), 0); let x = -total / 2; for (const id of row) { xs[id] = x + wOf(id) / 2; x += wOf(id); } };
   gens.forEach(g => place(rows[g]));
   for (let pass = 0; pass < 4; pass++) {
     for (const g of gens) {
@@ -496,13 +535,13 @@ function renderTree() {
     }
   }
   const { width, height } = svg.getBoundingClientRect();
-  const yOf = (g) => height / 2 + g * 140;
+  const yOf = (g) => height / 2 + g * 160;
   for (const id in gen) pos[id] = { x: width / 2 + xs[id], y: yOf(gen[id]), vx: 0, vy: 0 };
   const nodes = Object.keys(gen).map(byId);
   treeEdges = fam.filter(l => l.from in gen && l.to in gen && (FAMILY_UP[l.type] ? gen[l.to] === gen[l.from] + 1 : gen[l.to] === gen[l.from]));
   $("#edges").innerHTML = treeEdges.map(l => {
     const a = pos[l.from], b = pos[l.to];
-    if (FAMILY_UP[l.type]) { const my = (a.y + b.y) / 2; return `<path class="edge hi" fill="none" stroke="${CATS.family.color}" d="M${a.x},${a.y + 10} V${my} H${b.x} V${b.y - 10}"><title>${esc(byId(l.from).name + " " + l.type + " " + byId(l.to).name)}</title></path>`; }
+    if (FAMILY_UP[l.type]) { const my = (a.y + b.y) / 2; return `<path class="edge hi" fill="none" stroke="${CATS.family.color}" d="M${a.x},${a.y + 44} V${my} H${b.x} V${b.y - 12}"><title>${esc(byId(l.from).name + " " + l.type + " " + byId(l.to).name)}</title></path>`; }
     return `<line class="edge hi" stroke="${CATS[rel(l.type).cat].color}" stroke-dasharray="${l.type === "spouse of" || l.type === "secondary wife of" ? "" : "4 4"}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"><title>${esc(byId(l.from).name + " " + l.type + " " + byId(l.to).name)}</title></line>`;
   }).join("");
   $("#edgeLabels").innerHTML = "";
@@ -513,7 +552,7 @@ function renderTree() {
   }).join("");
   sim.nodes = nodes; sim.links = []; sim.alpha = 0;
   for (const g of $("#nodes").children) {
-    g.onclick = () => select(g.dataset.id);
+    g.onclick = () => { peekOn = true; select(g.dataset.id); };
     g.onkeydown = k => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); select(g.dataset.id); } };
   }
   $("#viewport").setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`);
@@ -584,7 +623,7 @@ function bindNodes() {
       ev.stopPropagation(); const id = g.dataset.id, p = pos[id]; let moved = false;
       g.setPointerCapture(ev.pointerId); p.fixed = true;
       g.onpointermove = m => { const w = toWorld(m); if (Math.hypot(w.x - p.x, w.y - p.y) > 2) moved = true; p.x = w.x; p.y = w.y; heat(0.3); draw(); };
-      g.onpointerup = () => { g.onpointermove = null; p.fixed = false; if (!moved) select(id); };
+      g.onpointerup = () => { g.onpointermove = null; p.fixed = false; if (!moved) { peekOn = true; select(id); } };
     };
   }
 }
@@ -621,19 +660,37 @@ function select(id) {
   selected = id;
   const e = byId(id); if (e) { const t = TABS.find(t => t.id !== "all" && t.types.includes(e.type)); if (t && !tabTypes().includes(e.type)) tab = t.id; }
   renderAll();
-  if (mode === "tree") setTimeout(fit, 30); else if (+$("#focus").value > 0) setTimeout(fit, reduced ? 0 : 900);
+  if (pane === "tree") setTimeout(fit, 30); else if (pane === "web" && +$("#focus").value > 0) setTimeout(fit, reduced ? 0 : 900);
 }
-function renderAll() { renderTabs(); renderList(); renderDetail(); renderGraph(); }
+function renderAll() {
+  renderTabs(); renderList();
+  $("#panes").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.pane === pane));
+  $("#detail").hidden = pane !== "profile"; $("#graphWrap").hidden = pane === "profile";
+  $("#webOnly").style.display = pane === "web" ? "contents" : "none";
+  if (pane === "profile") renderDetail(); else { mode = pane === "tree" ? "tree" : "web"; renderGraph(); renderPeek(); }
+}
+function renderPeek() {
+  const e = selected && byId(selected), p = $("#peek");
+  if (!e || !peekOn) { p.hidden = true; return; }
+  p.hidden = false;
+  p.innerHTML = `<h3>${esc(e.name)}</h3><div class="muted">${esc(e.type)}${e.group ? ", " + esc(e.group) : ""}</div><p>${esc(shortLine(e) || "No summary yet.")}</p><div class="row"><button type="button" class="primary" id="peekOpen">Open profile</button><button type="button" id="peekClose">Close</button></div>`;
+  $("#peekOpen").onclick = () => setPane("profile");
+  $("#peekClose").onclick = () => { peekOn = false; p.hidden = true; };
+}
+function setPane(p) {
+  pane = p; peekOn = false; for (const k in pos) delete pos[k]; renderAll();
+  if (pane !== "profile") setTimeout(fit, pane === "tree" || reduced ? 30 : 900);
+}
+$("#panes").querySelectorAll("button").forEach(b => b.onclick = () => setPane(b.dataset.pane));
 
 $("#search").addEventListener("input", ev => { query = ev.target.value.trim().toLowerCase(); if (query) tab = "all"; renderTabs(); renderList(); });
 $("#focus").onchange = () => { renderGraph(); setTimeout(fit, reduced ? 0 : 900); };
-$("#viewMode").onchange = ev => { mode = ev.target.value; for (const k in pos) delete pos[k]; renderGraph(); setTimeout(fit, mode === "tree" || reduced ? 30 : 900); };
 $("#asOf").onchange = ev => { asOf = +ev.target.value; renderAll(); };
 $("#showLabels").onchange = () => renderGraph(false);
 $("#btnFit").onclick = fit;
 $("#btnNew").onclick = () => {
   const e = { id: uid("e"), name: "New entry", type: "character", group: "", summary: "", notes: "", tags: [] };
-  data.entities.push(e); save(); selected = e.id; editing = true; renderAll(); setTimeout(() => $("#f-name").select(), 0);
+  data.entities.push(e); save(); selected = e.id; editing = true; pane = "profile"; renderAll(); setTimeout(() => $("#f-name").select(), 0);
 };
 $("#btnExport").onclick = () => {
   const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
@@ -641,6 +698,7 @@ $("#btnExport").onclick = () => {
   toast("Exported canon.json. Upload it to your repo to publish.");
 };
 $("#btnImport").onclick = () => $("#fileInput").click();
+document.querySelectorAll(".menu-body button").forEach(b => b.addEventListener("click", () => b.closest("details").open = false));
 $("#fileInput").onchange = async ev => {
   const f = ev.target.files[0]; if (!f) return;
   try { const d = JSON.parse(await f.text()); if (!d.entities || !d.links) throw 0; data = d; selected = null; save(); renderAll(); toast("Imported"); }
@@ -659,7 +717,7 @@ load().then(() => {
   document.title = data.title || document.title; $("#title").textContent = data.title || "Canon Web";
   renderLegend();
   selected = byId("rhielle") ? "rhielle" : null;
-  renderAll(); setTimeout(fit, reduced ? 0 : 1200);
+  renderAll();
 });
 </script>
 </body>
