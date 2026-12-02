@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flame and Bloom: Canon Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lacquer: #4A1512; --lacquer-deep: #36100e; --cinnabar: #C23B22; --gilt: #C9A24A;
+    --stone: #F2F0EC; --stone-2: #E6E2DC; --ink: #231B19; --muted: #6E625C; --jade: #4E7D6A;
+    --character: #EE8A6F; --house: #D9B35A; --place: #7FB59A; --relic: #F0566B;
+    --nation: #8EA8D6; --faction: #B8ADA5; --event: #D9925A;
+    --display: "Marcellus", "Trajan Pro", Georgia, serif;
+    --ui: "Alegreya Sans", "Gill Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 15px/1.5 var(--ui); color: var(--ink); background: var(--stone); display: flex; flex-direction: column; }
+  :focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
+  header { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--stone-2); }
+  header h1 { font: 22px/1.1 var(--display); margin: 0 12px 0 0; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  input[type=text], input[type=search], select, textarea { border: 1px solid #d3cdc5; border-radius: 4px; padding: 6px 9px; background: #fff; min-height: 32px; }
+  textarea { width: 100%; resize: vertical; line-height: 1.5; }
+  button { border: 1px solid #cfc8bf; background: #fff; border-radius: 4px; padding: 6px 12px; cursor: pointer; min-height: 32px; }
+  button:hover { border-color: var(--ink); }
+  button.primary { background: var(--cinnabar); color: #fff; border-color: var(--cinnabar); }
+  button.primary:hover { background: #a8311c; }
+  button.quiet { border-color: transparent; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding-left: 0; }
+  button.quiet.danger { color: var(--cinnabar); }
+  .spacer { flex: 1; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; box-shadow: 0 0 0 1px rgba(0,0,0,.15) inset; }
+  main { flex: 1; display: grid; grid-template-columns: 250px 1fr 380px; min-height: 0; }
+
+  /* side list */
+  #side { border-right: 1px solid var(--stone-2); display: flex; flex-direction: column; min-height: 0; }
+  #tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 10px 10px 8px; border-bottom: 1px solid var(--stone-2); }
+  #tabs button { border: 0; background: none; padding: 4px 9px; min-height: 30px; border-radius: 4px; color: var(--muted); }
+  #tabs button[aria-pressed=true] { background: var(--ink); color: #fff; }
+  #list { overflow: auto; padding-bottom: 20px; flex: 1; }
+  #list details { border-bottom: 1px solid var(--stone-2); }
+  #list summary { list-style: none; cursor: pointer; padding: 10px 16px 6px; font: 15px/1.2 var(--display); display: flex; align-items: baseline; gap: 8px; }
+  #list summary::-webkit-details-marker { display: none; }
+  #list summary::before { content: "\25B8"; font-size: 11px; color: var(--muted); transition: transform .15s; }
+  #list details[open] summary::before { transform: rotate(90deg); }
+  #list summary .n { color: var(--muted); font: 13px var(--ui); }
+  #list .item { display: flex; width: 100%; text-align: left; gap: 8px; align-items: flex-start; border: 0; border-radius: 0; background: none; padding: 4px 16px 4px 26px; min-height: 30px; }
+  #list .item .dot { margin-top: 6px; }
+  #list .item small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+  #list .item:hover { background: var(--stone-2); }
+  #list .item[aria-current=true] { background: #fff; box-shadow: inset 3px 0 0 var(--cinnabar); }
+  #list .item[aria-current=true] > span > b { font-weight: 700; }
+  #list .item b { font-weight: 500; }
+
+  /* graph */
+  #graphWrap { position: relative; min-width: 0; min-height: 0; background: radial-gradient(ellipse at 50% 40%, var(--lacquer) 0%, var(--lacquer-deep) 100%); }
+  svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  svg.panning { cursor: grabbing; }
+  .node { cursor: pointer; transition: opacity .15s; }
+  .node circle { stroke: var(--lacquer-deep); stroke-width: 2; }
+  .node text { font: 12px var(--ui); fill: #F3E9DA; pointer-events: none; paint-order: stroke; stroke: var(--lacquer-deep); stroke-width: 3.5px; stroke-linejoin: round; }
+  .node.sel circle { stroke: var(--gilt); stroke-width: 3; }
+  .node.sel text { font: 15px var(--display); fill: #fff; }
+  .node:focus { outline: none; }
+  .node:focus-visible circle { stroke: #fff; stroke-width: 3; }
+  .edge { stroke-opacity: .3; stroke-width: 1.2; transition: stroke-opacity .15s; }
+  .edge.hi { stroke-opacity: .95; stroke-width: 2; }
+  svg.hovering .node.fade { opacity: .25; }
+  svg.hovering .edge { stroke-opacity: .08; }
+  svg.hovering .edge.hov { stroke-opacity: 1; stroke-width: 2; }
+  .node .sub { font: 11px var(--ui); fill: rgba(243,233,218,.6); stroke-width: 3px; }
+  .node.tree text { font-size: 13px; }
+  .node.tree.sel text:not(.sub) { font: 16px var(--display); }
+  .edge-label { font: 10.5px var(--ui); fill: #eadbb8; pointer-events: none; paint-order: stroke; stroke: var(--lacquer-deep); stroke-width: 3px; }
+  #graphTools { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: rgba(54,16,14,.88); color: #F3E9DA; border: 1px solid rgba(201,162,74,.4); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+  #graphTools select, #graphTools button { background: transparent; color: #F3E9DA; border-color: rgba(201,162,74,.5); min-height: 28px; padding: 3px 8px; }
+  #graphTools option { color: var(--ink); }
+  #legend { position: absolute; right: 12px; top: 12px; background: rgba(54,16,14,.88); border: 1px solid rgba(201,162,74,.4); border-radius: 6px; padding: 8px 12px; color: #F3E9DA; font-size: 13px; }
+  #legend div { display: flex; align-items: center; gap: 8px; }
+  #legend i { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+  #legend p { margin: 6px 0 0; color: rgba(243,233,218,.6); font-size: 12px; }
+
+  /* detail */
+  #detail { border-left: 1px solid var(--stone-2); overflow: auto; padding: 18px 20px 28px; }
+  #detail h2 { margin: 0; font: 30px/1.15 var(--display); }
+  #detail .kind { color: var(--muted); margin: 4px 0 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  #detail .kind a { color: var(--muted); }
+  .summary { font-size: 16px; margin: 0 0 6px; max-width: 60ch; }
+  .notes { white-space: pre-wrap; color: var(--muted); margin: 6px 0; }
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; margin: 8px 0; }
+  .tags span { background: var(--stone-2); border-radius: 3px; padding: 1px 7px; font-size: 13px; }
+  .actions { display: flex; gap: 8px; margin: 10px 0 4px; }
+  .cat { margin-top: 18px; }
+  .cat h3 { font: 17px var(--display); margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+  .cat h3 i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+  .rel { display: grid; grid-template-columns: 112px 1fr; gap: 4px 10px; padding: 4px 0; align-items: start; }
+  .rel .p { color: var(--muted); padding-top: 3px; }
+  .who { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #d8d1c8; background: #fff; border-radius: 999px; padding: 2px 10px 2px 7px; cursor: pointer; min-height: 28px; font-size: 14px; }
+  .pill:hover { border-color: var(--ink); }
+  .pill em { color: var(--muted); font-size: 12.5px; }
+  #detail label, .edit h3 { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 12px 0 4px; }
+  .edit h3 { font: 17px var(--display); color: var(--ink); margin-top: 22px; }
+  #detail input[type=text], #detail select { width: 100%; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .linkrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 5px 0; border-bottom: 1px solid var(--stone-2); }
+  .linkrow .t { color: var(--muted); }
+  .linkrow b { font-weight: 700; }
+  .linkrow .lab { color: var(--muted); font-style: italic; font-size: 13px; flex-basis: 100%; order: 3; }
+  .linkrow button { margin-left: auto; padding: 0 8px; min-height: 26px; color: var(--muted); font-size: 13px; }
+  .builder { display: grid; gap: 8px; margin-top: 8px; }
+  .builder .sentence { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; }
+  .builder .sentence b { font-weight: 700; }
+  .muted { color: var(--muted); }
+  .empty { color: var(--muted); padding: 40px 10px; }
+  .empty strong { display: block; font: 24px var(--display); color: var(--ink); margin-bottom: 6px; }
+  #toast { position: fixed; right: 16px; bottom: 16px; background: var(--ink); color: #fff; padding: 9px 14px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #toast.show { opacity: .95; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 55vh auto; }
+    #side { display: none; }
+    #detail { border-left: 0; border-top: 1px solid var(--stone-2); }
+    #legend { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Flame and Bloom: Canon Web</h1>
+  <input id="search" type="search" aria-label="Search the canon" placeholder="Search the canon ( / )" style="width:240px">
+  <label for="asOf" class="muted">Canon as of</label>
+  <select id="asOf">
+    <option value="1">Book 1</option><option value="2">Book 2</option><option value="3">Book 3</option><option value="4">Book 4</option>
+    <option value="99" selected>Everything, with spoilers</option>
+  </select>
+  <span class="spacer"></span>
+  <button class="primary" id="btnNew">New entry</button>
+  <button id="btnExport" title="Download canon.json to upload to your repo">Export canon.json</button>
+  <button id="btnImport">Import</button>
+  <button id="btnReset" title="Discard edits saved in this browser and reload the published canon.json">Reset to published</button>
+  <input id="fileInput" type="file" accept="application/json,.json" hidden>
+</header>
+<main>
+  <div id="side">
+    <div id="tabs" role="group" aria-label="Show"></div>
+    <nav id="list" aria-label="Entries"></nav>
+  </div>
+  <section id="graphWrap">
+    <svg id="graph" role="img" aria-label="Web of connections"><g id="viewport"><g id="edges"></g><g id="edgeLabels"></g><g id="nodes"></g></g></svg>
+    <div id="legend"></div>
+    <div id="graphTools">
+      <label for="viewMode">View</label>
+      <select id="viewMode"><option value="web">Web</option><option value="tree">Family tree</option></select>
+      <label for="focus">Show</label>
+      <select id="focus">
+        <option value="1" selected>direct connections</option>
+        <option value="2">two steps out</option>
+        <option value="0">everything</option>
+      </select>
+      <label><input type="checkbox" id="showLabels"> name the links</label>
+      <button id="btnFit">Fit to view</button>
+    </div>
+  </section>
+  <aside id="detail"></aside>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const SEED = {"version": 1, "title": "Flame and Bloom: Canon Web", "entities": [{"id": "flame", "name": "Kingdom of Flame", "type": "nation", "group": "", "summary": "Fire path. Greek/Roman names, Chinese-inspired court. Ruled by the Sparton dynasty.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "bloom", "name": "Bloom", "type": "nation", "group": "", "summary": "Water and plants. An oligarchy of sacred families; strongly pro-magic, rejects polygamy.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "stone", "name": "Stone", "type": "nation", "group": "", "summary": "Moving stone. Elective monarchy (the strongest noble becomes king); militaristic, strictly monogamous.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "gale", "name": "Gale", "type": "nation", "group": "", "summary": "Wind. A scattered democracy northwest of Flame.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "veil", "name": "Veil", "type": "nation", "group": "", "summary": "The most magical nation, tied to the moon. A theocracy led by the Sultaness.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "sparton", "name": "House Sparton", "type": "house", "group": "Flame", "summary": "The royal dynasty. Heirs are named after bonding a Relic.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "neleonid", "name": "Neleonid branch", "type": "house", "group": "Flame", "summary": "The most senior Sparton cadet branch, descended from Prince Neleon.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "crownlands", "name": "Crownlands", "type": "house", "group": "Flame", "summary": "The Crown's own lands: the counties of Pitane, Mesoa, Limnae, Cynosura and Amyclae.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "corinth", "name": "Corinth", "type": "house", "group": "Flame", "summary": "Grand Duchy. Very old family; growing wealth from rebellion spoils, land from Megara and Syracuse, and Bloom trade. Backs Boreas. Holds the Treasurer and Lord Admiral seats.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "athene", "name": "Athene", "type": "house", "group": "Flame", "summary": "Grand Duchy. Very good location for foreign relations but self-contained; Grand Duke Apollon wants to open up.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "thebes", "name": "Thebes", "type": "house", "group": "Flame", "summary": "Grand Duchy. Military tradition; neutral, keeps the peace.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "tegea", "name": "Tegea", "type": "house", "group": "Flame", "summary": "Duchy. Ritual and divination; disgraced since the scandal with Maera and Aegina.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "mantine", "name": "Mantine", "type": "house", "group": "Flame", "summary": "Duchy raised from the split of Syracuse; Rheaelle's family. The Crown is accused of favouring it.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "olbia", "name": "Olbia", "type": "house", "group": "Flame", "summary": "Duchy. Syracuse cadet line; resents the Crown and Mantine, mostly absent from court.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "olynthos", "name": "Olynthos", "type": "house", "group": "Flame", "summary": "Duchy bordering Stone (with a wall). Oryon is the last of his house.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "megara", "name": "Megara", "type": "house", "group": "Flame", "summary": "Duchy. Backed Promacus and lost land to Corinth; warned it can be replaced, like Syracuse.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "erythrae", "name": "Erythrae", "type": "house", "group": "Flame", "summary": "Duchy where Stone and Bloom meet; ruled by a duchess. Ajax died on its stretch of the border.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "sicyon", "name": "Sicyon", "type": "house", "group": "Flame", "summary": "Duchy. Administration; the Chancellor's house. Includes the viscounty of Asopia.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "virelle", "name": "House Virelle", "type": "house", "group": "Bloom", "summary": "Sacred Bloom family with its own Relic, known for bright red hair. Lands just over the border from Megara.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "koranos", "name": "Koranos II", "type": "character", "group": "Sparton", "summary": "King of Flame. Bears the Sparton Crown. Twin of Theiane.", "later": [], "age": 60, "book": null, "notes": "", "tags": []}, {"id": "theiane", "name": "Theiane", "type": "character", "group": "Sparton", "summary": "Koranos's younger twin; Grand Princess.", "later": [], "age": 60, "book": null, "notes": "", "tags": []}, {"id": "rheaelle", "name": "Rheaelle", "type": "character", "group": "Sparton", "summary": "Queen, from Mantine. Bonded the Helaenic Earrings by accident at 13. Reformer: higher marriage age, limits on fostering, a mother's say in matches.", "later": [], "age": 54, "book": null, "notes": "", "tags": []}, {"id": "philarra", "name": "Philarra", "type": "character", "group": "Sparton", "summary": "Koranos's secondary wife, from Corinth; Cassanna's aunt. Passed over as queen for Rheaelle.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "aphria", "name": "Aphria", "type": "character", "group": "Sparton", "summary": "First Princess, Philarra's elder daughter. Princess-High Priestess in Tegea.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "dolessa", "name": "Dolessa", "type": "character", "group": "Sparton", "summary": "Third Princess, Philarra's daughter. Countess of Solygia in Corinth; not very loyal to the Crown.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "gaiane", "name": "Gaiane", "type": "character", "group": "Sparton", "summary": "Second Princess. Fostered in Thebes; married Amphion, heir of Thebes.", "later": [], "age": 37, "book": null, "notes": "", "tags": []}, {"id": "ajax", "name": "Ajax", "type": "character", "group": "Sparton", "summary": "First Prince and Crown Prince. Bore the War Bracer. One of the Old Seven; remembered as 'Ajax the Great'.", "later": [{"book": 1, "text": "Dies on the Erythrae stretch of the Stone border."}], "age": 36, "book": null, "notes": "", "tags": []}, {"id": "boreas", "name": "Boreas", "type": "character", "group": "Sparton", "summary": "Second Prince. Bears the Ruby Armlet. Raised to be Ajax's second.", "later": [], "age": 34, "book": null, "notes": "", "tags": []}, {"id": "maera", "name": "Maera", "type": "character", "group": "Sparton", "summary": "Fourth Princess. Became a priestess after the Tegea scandal.", "later": [], "age": 32, "book": null, "notes": "", "tags": []}, {"id": "aegina", "name": "Aegina", "type": "character", "group": "Sparton", "summary": "Fifth Princess. Married Aditya of Veil for love; died in childbirth four years before the story.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "aratus", "name": "Aratus", "type": "character", "group": "Sparton", "summary": "Third Prince. Away travelling at the start; returns after Ajax's death.", "later": [], "age": 27, "book": null, "notes": "", "tags": []}, {"id": "cyrena", "name": "Cyrena", "type": "character", "group": "Sparton", "summary": "Sixth Princess, Evadne's older twin. Went to Stone in Thalia's place and married Miroslav.", "later": [], "age": 21, "book": null, "notes": "", "tags": []}, {"id": "evadne", "name": "Evadne", "type": "character", "group": "Sparton", "summary": "Seventh Princess, Cyrena's younger twin. Married Augustus of Astacus.", "later": [], "age": 21, "book": null, "notes": "", "tags": []}, {"id": "thalia", "name": "Thalia", "type": "character", "group": "Sparton", "summary": "Eighth Princess, 'Lia'. Ran away rather than marry Miroslav.", "later": [], "age": 18, "book": null, "notes": "", "tags": []}, {"id": "vestia", "name": "Vestia", "type": "character", "group": "Sparton", "summary": "Ninth Princess, 'Tia'. Deuteragonist. Lives in Thalia's shadow; wants influence and doesn't want to marry away from the capital.", "later": [{"book": 1, "text": "Follows Rhielle to Bloom and bonds Almencia's Pendant by accident."}, {"book": 3, "text": "Hadrian prompts her to put herself forward as heir."}, {"book": 4, "text": "Named heir on Koranos's deathbed; crowned midway through Book 4; marries Hadrian."}], "age": 16, "book": null, "notes": "", "tags": []}, {"id": "ianthe", "name": "Ianthe", "type": "character", "group": "Sparton", "summary": "Tenth Princess.", "later": [], "age": 14, "book": null, "notes": "", "tags": []}, {"id": "cleona", "name": "Cleona", "type": "character", "group": "Sparton", "summary": "Eleventh Princess.", "later": [], "age": 13, "book": null, "notes": "", "tags": []}, {"id": "melina", "name": "Melina", "type": "character", "group": "Sparton", "summary": "Twelfth Princess, the youngest; babied by Rheaelle.", "later": [], "age": 10, "book": null, "notes": "", "tags": []}, {"id": "juliette", "name": "Juliette", "type": "character", "group": "Sparton", "summary": "Crown Princess, born a Virelle of Bloom. One of the Old Seven. Wears mourning white after Ajax dies.", "later": [], "age": 33, "book": null, "notes": "", "tags": []}, {"id": "rhielle", "name": "Rhielle", "type": "character", "group": "Sparton", "summary": "Protagonist. Ajax's eldest; Flame/Bloom dual-path, with weak Flame.", "later": [{"book": 1, "text": "Fails the Pendant trial, takes the Pendant and runs to Bloom."}, {"book": 3, "text": "Leads the Stone mission; recovers the War Bracer."}, {"book": 4, "text": "Renounces her claim in Ariadne's favour early in Book 4; leaves to adventure with Elvander."}], "age": 15, "book": null, "notes": "", "tags": []}, {"id": "ariadne", "name": "Ariadne", "type": "character", "group": "Sparton", "summary": "Deuteragonist. Ajax's second daughter; loves gossip, meticulous.", "later": [{"book": 4, "text": "Bonds Corinthia's Ring; marries Meletios and becomes future Grand Duchess of Athene."}], "age": 13, "book": null, "notes": "", "tags": []}, {"id": "hebeline", "name": "Hebeline", "type": "character", "group": "Sparton", "summary": "Ajax's youngest, 'born in white'.", "later": [{"book": 1, "text": "Born after Ajax's death, at the end of Book 1."}], "age": null, "book": 1, "notes": "", "tags": []}, {"id": "cassanna", "name": "Cassanna", "type": "character", "group": "Sparton", "summary": "Princess Consort, born in Corinth; raised to be queen. Never a villain.", "later": [], "age": 30, "book": null, "notes": "", "tags": []}, {"id": "castor", "name": "Castor", "type": "character", "group": "Sparton", "summary": "Boreas's son, Cadmus's twin. Seen as the perfect heir but too meek.", "later": [], "age": 12, "book": null, "notes": "", "tags": []}, {"id": "cadmus", "name": "Cadmus", "type": "character", "group": "Sparton", "summary": "Boreas's son, Castor's twin.", "later": [{"book": 3, "text": "Joins Rhielle on the Stone mission."}], "age": 12, "book": null, "notes": "", "tags": []}, {"id": "caenaeus", "name": "Caenaeus", "type": "character", "group": "Sparton", "summary": "Boreas's son.", "later": [], "age": 7, "book": null, "notes": "", "tags": []}, {"id": "bernice", "name": "Bernice", "type": "character", "group": "Sparton", "summary": "Boreas's daughter.", "later": [], "age": 4, "book": null, "notes": "", "tags": []}, {"id": "hestaria", "name": "Hestaria", "type": "character", "group": "Sparton", "summary": "Aratus's wife, of Corcyra (Corinth). Ambitious; Cassanna's biggest supporter.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "hermaia", "name": "Hermaia of Sparton", "type": "character", "group": "Neleonid", "summary": "Vestia's closest friend and kinswoman; follows her as her lady when she marries.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "gd-corinth", "name": "Grand Duke of Corinth", "type": "character", "group": "Corinth", "summary": "Unnamed. Philarra's brother; wants his daughter's children on the throne.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "helaena", "name": "Helaena of Tennea", "type": "character", "group": "Corinth", "summary": "The Grand Duke's primary wife; keeps the other wives in check.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "lysander", "name": "Lysander", "type": "character", "group": "Corinth", "summary": "Heir to Corinth; married to an Olbian girl.", "later": [], "age": 24, "book": null, "notes": "", "tags": []}, {"id": "penelope", "name": "Penelope", "type": "character", "group": "Corinth", "summary": "Cassanna's sister; married to the heir of Megara.", "later": [], "age": 28, "book": null, "notes": "", "tags": []}, {"id": "theophania", "name": "Theophania", "type": "character", "group": "Corinth", "summary": "Cassanna's half-sister, by a secondary wife.", "later": [], "age": 21, "book": null, "notes": "", "tags": []}, {"id": "sebastan", "name": "Sebastan", "type": "character", "group": "Corinth", "summary": "Cassanna's half-brother, by a secondary wife.", "later": [], "age": 20, "book": null, "notes": "", "tags": []}, {"id": "apollon", "name": "Apollon", "type": "character", "group": "Athene", "summary": "Grand Duke of Athene. Has quite a few (mutually hostile) wives and married all his daughters strategically.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "meletios", "name": "Meletios", "type": "character", "group": "Athene", "summary": "Apollon's only son, by a secondary wife (Decelea). Brought to court near the princesses.", "later": [{"book": 4, "text": "Marries Ariadne."}], "age": null, "book": null, "notes": "", "tags": []}, {"id": "hespera", "name": "Hespera", "type": "character", "group": "Athene", "summary": "Apollon's daughter by a secondary wife; married a Veil official under Ajax's Veil agreement.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "heliaena", "name": "Heliaena", "type": "character", "group": "Athene", "summary": "Apollon's daughter; the eldest unmarried one when Oryon visits.", "later": [{"book": 3, "text": "Marries Oryon at Apollon's suggestion."}], "age": null, "book": null, "notes": "", "tags": []}, {"id": "amphion", "name": "Amphion", "type": "character", "group": "Thebes", "summary": "Heir of Thebes; Gaiane's husband. No secondary wives.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "zethus", "name": "Zethus", "type": "character", "group": "Thebes", "summary": "King's Martial on the council; grew up with Ajax.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "franciscus", "name": "Franciscus", "type": "character", "group": "Tegea", "summary": "Duke of Tegea. Jilted Maera for Aegina; now has only lower-ranked secondary wives.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "myrrihina", "name": "Myrrihina of Pallantia", "type": "character", "group": "Tegea", "summary": "A baron's daughter; Franciscus's young wife.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "iaphetus", "name": "Iaphetus", "type": "character", "group": "Mantine", "summary": "Duke of Mantine, Rheaelle's brother. Has secondary wives; perhaps unpopular.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "oryon", "name": "Oryon", "type": "character", "group": "Olynthos", "summary": "Duke of Olynthos, the last of his house, just out of a regency. Courts Vestia.", "later": [{"book": 3, "text": "Ends things with Vestia early in Book 3; later marries Heliaena."}], "age": 19, "book": null, "notes": "", "tags": []}, {"id": "tethyra", "name": "Tethyra of Stagira", "type": "character", "group": "Olynthos", "summary": "Koranos's older sister, married to the Marquis of Stagira.", "later": [], "age": 63, "book": null, "notes": "", "tags": []}, {"id": "polyhymnia", "name": "Polyhymnia", "type": "character", "group": "Erythrae", "summary": "Duchess of Erythrae; had only one child on purpose.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "asteria", "name": "Asteria", "type": "character", "group": "Erythrae", "summary": "Heir of Erythrae.", "later": [{"book": 1, "text": "Brings Ajax's body home herself; blames Stone."}], "age": null, "book": null, "notes": "", "tags": []}, {"id": "chancellor", "name": "The Chancellor", "type": "character", "group": "Sicyon", "summary": "Duke of Sicyon and Koranos's right hand; has one daughter, who lives in Sicyon.", "later": [{"book": 3, "text": "Adopts Hadrian as his heir."}], "age": null, "book": null, "notes": "", "tags": []}, {"id": "hadrian", "name": "Hadrian", "type": "character", "group": "Sicyon", "summary": "Archivist at court; scholarly, ambitious, and in love with Vestia.", "later": [{"book": 3, "text": "Adopted as the Chancellor's heir; courts Vestia."}, {"book": 4, "text": "Becomes King Consort; the Chancellor's daughter becomes heir to Sicyon instead."}], "age": null, "book": null, "notes": "", "tags": []}, {"id": "augustus", "name": "Augustus of Astacus", "type": "character", "group": "Megara", "summary": "Evadne's husband; Astacus is the Crown's loyal alternative to Megara.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "lavrena", "name": "Lavrena of Nestane", "type": "character", "group": "Mantine", "summary": "Rhielle's only real friend.", "later": [], "age": 15, "book": null, "notes": "", "tags": []}, {"id": "marguerite", "name": "Marguerite Virelle", "type": "character", "group": "Virelle", "summary": "Juliette's eldest sister.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "elvander", "name": "Elvander", "type": "character", "group": "Bloom", "summary": "Bloom-path son of a pathless family; an adventurer who wants Bloom's council to grant him a surname.", "later": [{"book": 1, "text": "Meets Rhielle and helps her for pay."}, {"book": 4, "text": "Bonds the new Bloom Relic."}], "age": null, "book": null, "notes": "", "tags": []}, {"id": "tyrislav", "name": "Tyrislav", "type": "character", "group": "Stone", "summary": "King of Stone; one of the Old Seven and Ajax's friend.", "later": [{"book": 3, "text": "Offers his young son to Flame to die as atonement; Koranos spares the boy and keeps him as a hostage."}], "age": null, "book": null, "notes": "", "tags": []}, {"id": "miroslav", "name": "Miroslav", "type": "character", "group": "Stone", "summary": "Tyrislav's nephew, a likely candidate for Stone's next king. Married Cyrena.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "jelena", "name": "Jelena", "type": "character", "group": "Stone", "summary": "Dual-path border girl from the mixed settlements near Erythrae.", "later": [{"book": 3, "text": "Revealed to have killed Ajax and bonded the War Bracer; executed after the community offers her up. Kept private."}], "age": null, "book": null, "notes": "", "tags": []}, {"id": "roxana", "name": "Roxana", "type": "character", "group": "Veil", "summary": "Sultaness of Veil; one of the Old Seven.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "aditya", "name": "Aditya", "type": "character", "group": "Veil", "summary": "Roxana's younger brother; Aegina's widower. Not remarrying.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "navis", "name": "Navis", "type": "character", "group": "Veil", "summary": "Veil scholar on the journey; Amihan's partner. Works on the Bloom Relic.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "amihan", "name": "Amihan", "type": "character", "group": "Gale", "summary": "One of the Old Seven; Navis's partner. Works on the Bloom Relic at Flame's court.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "catalina", "name": "Catalina D'Aveline", "type": "character", "group": "Bloom", "summary": "One of the Old Seven; head of the D'Aveline family.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "crown", "name": "Sparton Crown", "type": "relic", "group": "Flame", "summary": "The Sovereign Flame. Rules all ordinary fire.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "earrings", "name": "Helaenic Earrings", "type": "relic", "group": "Flame", "summary": "Listener at the Hearth. Hears through any flame.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "bracer", "name": "War Bracer", "type": "relic", "group": "Flame", "summary": "The Warden. Army-scale firewalls; weaker than it used to be.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "armlet", "name": "Ruby Armlet", "type": "relic", "group": "Flame", "summary": "The Warm Heart. Inner fire that heals and endures.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "pendant", "name": "Almencia's Pendant", "type": "relic", "group": "Flame", "summary": "Keeper of Oaths. Oath-fire; red zircon that shines when bonded.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "ring", "name": "Corinthia's Ring", "type": "relic", "group": "Flame", "summary": "The Revealer. Perception and discernment of physical things.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "old-seven", "name": "The Old Seven", "type": "faction", "group": "", "summary": "Ajax, Juliette, Catalina, Tyrislav, Amihan, Roxana and Navis. Stabilised a Relic crisis; shared a quiet hope of bringing the nations closer.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "valeria", "name": "Valeria of Nestane", "type": "character", "group": "Mantine", "summary": "Rheaelle's lady and Lavrena's mother. A baron's daughter who married the brother of the Count of Nestane; Rheaelle sees her as a daughter.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "philomena", "name": "Philomena of Amyclae", "type": "character", "group": "Crownlands", "summary": "Rheaelle's lady; Narcissa's mother.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "myrtale", "name": "Myrtale of Psophis", "type": "character", "group": "Mantine", "summary": "Rheaelle's lady.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "helectra", "name": "Helectra of Pallasane", "type": "character", "group": "Mantine", "summary": "Rheaelle's lady.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "kallisto", "name": "Kallisto of Archana", "type": "character", "group": "Athene", "summary": "Rheaelle's lady.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "naustica", "name": "Naustica of Thespiae", "type": "character", "group": "Thebes", "summary": "Rheaelle's lady.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "nefeli", "name": "Nefeli of Eleusil", "type": "character", "group": "Athene", "summary": "Juliette's lady; Alystra's mother.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "lucretia", "name": "Lucretia of Asopia", "type": "character", "group": "Sicyon", "summary": "Juliette's lady; Galene's mother.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "annelise", "name": "Annelise of Phylace", "type": "character", "group": "Tegea", "summary": "Juliette's lady. Her mother is from Bloom and married a Tegean viscount.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "demetra", "name": "Demetra of Tennea", "type": "character", "group": "Corinth", "summary": "Cassanna's lady and cousin through Helaena; probably married.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "selinna", "name": "Selinna of Corcyra", "type": "character", "group": "Corinth", "summary": "Cassanna's lady, married; Hestaria's sister, placed there by Hestaria.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "lucilla-s", "name": "Lucilla of Solygia", "type": "character", "group": "Corinth", "summary": "Cassanna's lady, married; Dolessa's daughter.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "nicarra", "name": "Nicarra of Lecheia", "type": "character", "group": "Corinth", "summary": "Cassanna's lady; marital status open.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "lucilla-l", "name": "Lucilla of Lyrene", "type": "character", "group": "Corinth", "summary": "Hestaria's lady, unmarried.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "faustiana", "name": "Faustiana of Isthmia", "type": "character", "group": "Corinth", "summary": "Hestaria's lady, unmarried.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "corinna", "name": "Corinna of Antione", "type": "character", "group": "Corinth", "summary": "Hestaria's lady, unmarried; Melinna's cousin, iffy about her being there.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "melinna", "name": "Melinna of Antione", "type": "character", "group": "Corinth", "summary": "Hestaria's lady, unmarried; Corinna's cousin, iffy about her being there.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "narcissa", "name": "Narcissa of Amyclae", "type": "character", "group": "Crownlands", "summary": "Ariadne's friend; shares lessons with Ariadne, Ianthe and Cleona.", "later": [], "age": 14, "book": null, "notes": "", "tags": []}, {"id": "alystra", "name": "Alystra of Eleusil", "type": "character", "group": "Athene", "summary": "Ariadne's friend; shares lessons with the royal girls.", "later": [], "age": 13, "book": null, "notes": "", "tags": []}, {"id": "galene", "name": "Galene of Asopia", "type": "character", "group": "Sicyon", "summary": "Ariadne's friend; shares lessons with the royal girls.", "later": [], "age": 13, "book": null, "notes": "", "tags": []}, {"id": "selene", "name": "Selene", "type": "character", "group": "Mantine", "summary": "Vestia's friend; daughter of one of Rheaelle's ladies.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "merope", "name": "Merope", "type": "character", "group": "Mantine", "summary": "Vestia's friend; her family is still open.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "kallira", "name": "Kallira", "type": "character", "group": "Corinth", "summary": "Vestia's friend; would push her toward a Corinthian match.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "thessaly", "name": "Thessaly", "type": "character", "group": "Athene", "summary": "Vestia's friend.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "niobe", "name": "Niobe", "type": "character", "group": "Sicyon", "summary": "Vestia's friend.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "anahira", "name": "Anahira", "type": "character", "group": "Veil", "summary": "Aegina and Aditya's eldest, raised in Veil. Koranos's grandchild.", "later": [], "age": 8, "book": null, "notes": "", "tags": []}, {"id": "arasen", "name": "Arasen", "type": "character", "group": "Veil", "summary": "Aegina and Aditya's son, raised in Veil.", "later": [], "age": 6, "book": null, "notes": "", "tags": []}, {"id": "atara", "name": "Atara", "type": "character", "group": "Veil", "summary": "Aegina and Aditya's youngest; Aegina died at her birth.", "later": [], "age": 4, "book": null, "notes": "", "tags": []}, {"id": "aeraena", "name": "Aeraena", "type": "character", "group": "Sparton", "summary": "Aratus and Hestaria's daughter; Cassanna helps educate her.", "later": [], "age": null, "book": 2, "notes": "", "tags": []}, {"id": "benedicta", "name": "Benedicta", "type": "character", "group": "Sparton", "summary": "Boreas and Cassanna's daughter, born later in the story.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "beatrice", "name": "Beatrice", "type": "character", "group": "Sparton", "summary": "Boreas and Cassanna's daughter, born later in the story.", "later": [], "age": null, "book": null, "notes": "", "tags": []}, {"id": "chancellor-daughter", "name": "The Chancellor's daughter", "type": "character", "group": "Sicyon", "summary": "The Chancellor's only child; lives in Sicyon. He meant her to marry Hadrian.", "later": [{"book": 4, "text": "Named heir to Sicyon once Hadrian becomes King Consort."}], "age": null, "book": null, "notes": "", "tags": []}, {"id": "tyrislav-son", "name": "Tyrislav's son", "type": "character", "group": "Stone", "summary": "Tyrislav's young son.", "later": [{"book": 3, "text": "Offered to Flame as atonement for Ajax; spared and kept as a hostage at court."}], "age": null, "book": null, "notes": "", "tags": []}], "links": [{"id": "l1", "from": "koranos", "type": "parent of", "to": "gaiane", "label": "", "book": null}, {"id": "l2", "from": "rheaelle", "type": "parent of", "to": "gaiane", "label": "", "book": null}, {"id": "l3", "from": "koranos", "type": "parent of", "to": "ajax", "label": "", "book": null}, {"id": "l4", "from": "rheaelle", "type": "parent of", "to": "ajax", "label": "", "book": null}, {"id": "l5", "from": "koranos", "type": "parent of", "to": "boreas", "label": "", "book": null}, {"id": "l6", "from": "rheaelle", "type": "parent of", "to": "boreas", "label": "", "book": null}, {"id": "l7", "from": "koranos", "type": "parent of", "to": "maera", "label": "", "book": null}, {"id": "l8", "from": "rheaelle", "type": "parent of", "to": "maera", "label": "", "book": null}, {"id": "l9", "from": "koranos", "type": "parent of", "to": "aegina", "label": "", "book": null}, {"id": "l10", "from": "rheaelle", "type": "parent of", "to": "aegina", "label": "", "book": null}, {"id": "l11", "from": "koranos", "type": "parent of", "to": "aratus", "label": "", "book": null}, {"id": "l12", "from": "rheaelle", "type": "parent of", "to": "aratus", "label": "", "book": null}, {"id": "l13", "from": "koranos", "type": "parent of", "to": "cyrena", "label": "", "book": null}, {"id": "l14", "from": "rheaelle", "type": "parent of", "to": "cyrena", "label": "", "book": null}, {"id": "l15", "from": "koranos", "type": "parent of", "to": "evadne", "label": "", "book": null}, {"id": "l16", "from": "rheaelle", "type": "parent of", "to": "evadne", "label": "", "book": null}, {"id": "l17", "from": "koranos", "type": "parent of", "to": "thalia", "label": "", "book": null}, {"id": "l18", "from": "rheaelle", "type": "parent of", "to": "thalia", "label": "", "book": null}, {"id": "l19", "from": "koranos", "type": "parent of", "to": "vestia", "label": "", "book": null}, {"id": "l20", "from": "rheaelle", "type": "parent of", "to": "vestia", "label": "", "book": null}, {"id": "l21", "from": "koranos", "type": "parent of", "to": "ianthe", "label": "", "book": null}, {"id": "l22", "from": "rheaelle", "type": "parent of", "to": "ianthe", "label": "", "book": null}, {"id": "l23", "from": "koranos", "type": "parent of", "to": "cleona", "label": "", "book": null}, {"id": "l24", "from": "rheaelle", "type": "parent of", "to": "cleona", "label": "", "book": null}, {"id": "l25", "from": "koranos", "type": "parent of", "to": "melina", "label": "", "book": null}, {"id": "l26", "from": "rheaelle", "type": "parent of", "to": "melina", "label": "", "book": null}, {"id": "l27", "from": "koranos", "type": "parent of", "to": "aphria", "label": "", "book": null}, {"id": "l28", "from": "philarra", "type": "parent of", "to": "aphria", "label": "", "book": null}, {"id": "l29", "from": "koranos", "type": "parent of", "to": "dolessa", "label": "", "book": null}, {"id": "l30", "from": "philarra", "type": "parent of", "to": "dolessa", "label": "", "book": null}, {"id": "l31", "from": "ajax", "type": "parent of", "to": "rhielle", "label": "", "book": null}, {"id": "l32", "from": "juliette", "type": "parent of", "to": "rhielle", "label": "", "book": null}, {"id": "l33", "from": "ajax", "type": "parent of", "to": "ariadne", "label": "", "book": null}, {"id": "l34", "from": "juliette", "type": "parent of", "to": "ariadne", "label": "", "book": null}, {"id": "l35", "from": "ajax", "type": "parent of", "to": "hebeline", "label": "", "book": null}, {"id": "l36", "from": "juliette", "type": "parent of", "to": "hebeline", "label": "", "book": null}, {"id": "l37", "from": "boreas", "type": "parent of", "to": "castor", "label": "", "book": null}, {"id": "l38", "from": "cassanna", "type": "parent of", "to": "castor", "label": "", "book": null}, {"id": "l39", "from": "boreas", "type": "parent of", "to": "cadmus", "label": "", "book": null}, {"id": "l40", "from": "cassanna", "type": "parent of", "to": "cadmus", "label": "", "book": null}, {"id": "l41", "from": "boreas", "type": "parent of", "to": "caenaeus", "label": "", "book": null}, {"id": "l42", "from": "cassanna", "type": "parent of", "to": "caenaeus", "label": "", "book": null}, {"id": "l43", "from": "boreas", "type": "parent of", "to": "bernice", "label": "", "book": null}, {"id": "l44", "from": "cassanna", "type": "parent of", "to": "bernice", "label": "", "book": null}, {"id": "l45", "from": "gd-corinth", "type": "parent of", "to": "cassanna", "label": "", "book": null}, {"id": "l46", "from": "helaena", "type": "parent of", "to": "cassanna", "label": "", "book": null}, {"id": "l47", "from": "gd-corinth", "type": "parent of", "to": "lysander", "label": "", "book": null}, {"id": "l48", "from": "helaena", "type": "parent of", "to": "lysander", "label": "", "book": null}, {"id": "l49", "from": "gd-corinth", "type": "parent of", "to": "penelope", "label": "", "book": null}, {"id": "l50", "from": "helaena", "type": "parent of", "to": "penelope", "label": "", "book": null}, {"id": "l51", "from": "gd-corinth", "type": "parent of", "to": "theophania", "label": "by a secondary wife", "book": null}, {"id": "l52", "from": "gd-corinth", "type": "parent of", "to": "sebastan", "label": "by a secondary wife", "book": null}, {"id": "l53", "from": "apollon", "type": "parent of", "to": "meletios", "label": "", "book": null}, {"id": "l54", "from": "apollon", "type": "parent of", "to": "hespera", "label": "", "book": null}, {"id": "l55", "from": "apollon", "type": "parent of", "to": "heliaena", "label": "", "book": null}, {"id": "l56", "from": "koranos", "type": "spouse of", "to": "rheaelle", "label": "queen", "book": null}, {"id": "l57", "from": "philarra", "type": "secondary wife of", "to": "koranos", "label": "", "book": null}, {"id": "l58", "from": "ajax", "type": "spouse of", "to": "juliette", "label": "", "book": null}, {"id": "l59", "from": "boreas", "type": "spouse of", "to": "cassanna", "label": "", "book": null}, {"id": "l60", "from": "aratus", "type": "spouse of", "to": "hestaria", "label": "", "book": null}, {"id": "l61", "from": "gaiane", "type": "spouse of", "to": "amphion", "label": "", "book": null}, {"id": "l62", "from": "cyrena", "type": "spouse of", "to": "miroslav", "label": "", "book": null}, {"id": "l63", "from": "evadne", "type": "spouse of", "to": "augustus", "label": "", "book": null}, {"id": "l64", "from": "aegina", "type": "spouse of", "to": "aditya", "label": "", "book": null}, {"id": "l65", "from": "helaena", "type": "spouse of", "to": "gd-corinth", "label": "primary wife", "book": null}, {"id": "l66", "from": "oryon", "type": "spouse of", "to": "heliaena", "label": "Book 3–4", "book": 3}, {"id": "l67", "from": "vestia", "type": "spouse of", "to": "hadrian", "label": "Book 4", "book": 4}, {"id": "l68", "from": "ariadne", "type": "spouse of", "to": "meletios", "label": "Book 4", "book": 4}, {"id": "l69", "from": "myrrihina", "type": "secondary wife of", "to": "franciscus", "label": "", "book": null}, {"id": "l70", "from": "thalia", "type": "betrothed to", "to": "miroslav", "label": "broken", "book": null}, {"id": "l71", "from": "oryon", "type": "courts", "to": "vestia", "label": "Books 1–3", "book": 1}, {"id": "l72", "from": "hadrian", "type": "courts", "to": "vestia", "label": "Book 3", "book": 3}, {"id": "l73", "from": "koranos", "type": "twin of", "to": "theiane", "label": "", "book": null}, {"id": "l74", "from": "cyrena", "type": "twin of", "to": "evadne", "label": "", "book": null}, {"id": "l75", "from": "castor", "type": "twin of", "to": "cadmus", "label": "", "book": null}, {"id": "l76", "from": "philarra", "type": "sibling of", "to": "gd-corinth", "label": "", "book": null}, {"id": "l77", "from": "iaphetus", "type": "sibling of", "to": "rheaelle", "label": "", "book": null}, {"id": "l78", "from": "tethyra", "type": "sibling of", "to": "koranos", "label": "", "book": null}, {"id": "l79", "from": "roxana", "type": "sibling of", "to": "aditya", "label": "", "book": null}, {"id": "l80", "from": "marguerite", "type": "sibling of", "to": "juliette", "label": "", "book": null}, {"id": "l81", "from": "chancellor", "type": "adopted", "to": "hadrian", "label": "", "book": 3}, {"id": "l82", "from": "tyrislav", "type": "uncle of", "to": "miroslav", "label": "", "book": null}, {"id": "l83", "from": "koranos", "type": "bears", "to": "crown", "label": "", "book": null}, {"id": "l84", "from": "rheaelle", "type": "bears", "to": "earrings", "label": "", "book": null}, {"id": "l85", "from": "boreas", "type": "bears", "to": "armlet", "label": "", "book": null}, {"id": "l86", "from": "ajax", "type": "bears", "to": "bracer", "label": "until his death", "book": null}, {"id": "l87", "from": "jelena", "type": "bears", "to": "bracer", "label": "Book 3, privately", "book": 3}, {"id": "l88", "from": "vestia", "type": "bears", "to": "pendant", "label": "from Book 1", "book": 1}, {"id": "l89", "from": "ariadne", "type": "bears", "to": "ring", "label": "Book 4", "book": 4}, {"id": "l90", "from": "rhielle", "type": "failed trial", "to": "pendant", "label": "Book 1", "book": 1}, {"id": "l91", "from": "corinth", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l92", "from": "athene", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l93", "from": "thebes", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l94", "from": "tegea", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l95", "from": "mantine", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l96", "from": "olbia", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l97", "from": "olynthos", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l98", "from": "megara", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l99", "from": "erythrae", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l100", "from": "sicyon", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l101", "from": "crownlands", "type": "part of", "to": "flame", "label": "", "book": null}, {"id": "l102", "from": "sparton", "type": "rules", "to": "flame", "label": "", "book": null}, {"id": "l103", "from": "neleonid", "type": "cadet of", "to": "sparton", "label": "", "book": null}, {"id": "l104", "from": "virelle", "type": "part of", "to": "bloom", "label": "", "book": null}, {"id": "l105", "from": "gd-corinth", "type": "rules", "to": "corinth", "label": "", "book": null}, {"id": "l106", "from": "apollon", "type": "rules", "to": "athene", "label": "", "book": null}, {"id": "l107", "from": "franciscus", "type": "rules", "to": "tegea", "label": "", "book": null}, {"id": "l108", "from": "iaphetus", "type": "rules", "to": "mantine", "label": "", "book": null}, {"id": "l109", "from": "oryon", "type": "rules", "to": "olynthos", "label": "", "book": null}, {"id": "l110", "from": "polyhymnia", "type": "rules", "to": "erythrae", "label": "", "book": null}, {"id": "l111", "from": "chancellor", "type": "rules", "to": "sicyon", "label": "", "book": null}, {"id": "l112", "from": "koranos", "type": "rules", "to": "flame", "label": "", "book": null}, {"id": "l113", "from": "tyrislav", "type": "rules", "to": "stone", "label": "", "book": null}, {"id": "l114", "from": "roxana", "type": "rules", "to": "veil", "label": "", "book": null}, {"id": "l115", "from": "catalina", "type": "member of", "to": "bloom", "label": "", "book": null}, {"id": "l116", "from": "amphion", "type": "heir of", "to": "thebes", "label": "", "book": null}, {"id": "l117", "from": "lysander", "type": "heir of", "to": "corinth", "label": "", "book": null}, {"id": "l118", "from": "asteria", "type": "heir of", "to": "erythrae", "label": "", "book": null}, {"id": "l119", "from": "hadrian", "type": "heir of", "to": "sicyon", "label": "", "book": 3}, {"id": "l120", "from": "polyhymnia", "type": "parent of", "to": "asteria", "label": "", "book": null}, {"id": "l121", "from": "zethus", "type": "member of", "to": "thebes", "label": "", "book": null}, {"id": "l122", "from": "augustus", "type": "member of", "to": "megara", "label": "", "book": null}, {"id": "l123", "from": "lavrena", "type": "member of", "to": "mantine", "label": "", "book": null}, {"id": "l124", "from": "hermaia", "type": "member of", "to": "neleonid", "label": "", "book": null}, {"id": "l125", "from": "hermaia", "type": "friend of", "to": "vestia", "label": "closest friend", "book": null}, {"id": "l126", "from": "lavrena", "type": "friend of", "to": "rhielle", "label": "only real friend", "book": null}, {"id": "l127", "from": "elvander", "type": "companion of", "to": "rhielle", "label": "", "book": null}, {"id": "l128", "from": "cadmus", "type": "companion of", "to": "rhielle", "label": "Stone mission, Book 3", "book": 3}, {"id": "l129", "from": "jelena", "type": "killed", "to": "ajax", "label": "", "book": 3}, {"id": "l130", "from": "asteria", "type": "blames", "to": "stone", "label": "", "book": 1}, {"id": "l131", "from": "hestaria", "type": "supports", "to": "cassanna", "label": "", "book": null}, {"id": "l132", "from": "corinth", "type": "backs", "to": "boreas", "label": "", "book": null}, {"id": "l133", "from": "athene", "type": "backs", "to": "rhielle", "label": "for Ariadne–Meletios", "book": null}, {"id": "l134", "from": "hespera", "type": "married into", "to": "veil", "label": "", "book": null}, {"id": "l135", "from": "ajax", "type": "member of", "to": "old-seven", "label": "", "book": null}, {"id": "l136", "from": "juliette", "type": "member of", "to": "old-seven", "label": "", "book": null}, {"id": "l137", "from": "catalina", "type": "member of", "to": "old-seven", "label": "", "book": null}, {"id": "l138", "from": "tyrislav", "type": "member of", "to": "old-seven", "label": "", "book": null}, {"id": "l139", "from": "amihan", "type": "member of", "to": "old-seven", "label": "", "book": null}, {"id": "l140", "from": "roxana", "type": "member of", "to": "old-seven", "label": "", "book": null}, {"id": "l141", "from": "navis", "type": "member of", "to": "old-seven", "label": "", "book": null}, {"id": "l142", "from": "amihan", "type": "partner of", "to": "navis", "label": "", "book": null}, {"id": "l143", "from": "valeria", "type": "lady to", "to": "rheaelle", "label": "", "book": null}, {"id": "l144", "from": "philomena", "type": "lady to", "to": "rheaelle", "label": "", "book": null}, {"id": "l145", "from": "myrtale", "type": "lady to", "to": "rheaelle", "label": "", "book": null}, {"id": "l146", "from": "helectra", "type": "lady to", "to": "rheaelle", "label": "", "book": null}, {"id": "l147", "from": "kallisto", "type": "lady to", "to": "rheaelle", "label": "", "book": null}, {"id": "l148", "from": "naustica", "type": "lady to", "to": "rheaelle", "label": "", "book": null}, {"id": "l149", "from": "nefeli", "type": "lady to", "to": "juliette", "label": "", "book": null}, {"id": "l150", "from": "lucretia", "type": "lady to", "to": "juliette", "label": "", "book": null}, {"id": "l151", "from": "annelise", "type": "lady to", "to": "juliette", "label": "", "book": null}, {"id": "l152", "from": "demetra", "type": "lady to", "to": "cassanna", "label": "", "book": null}, {"id": "l153", "from": "selinna", "type": "lady to", "to": "cassanna", "label": "", "book": null}, {"id": "l154", "from": "lucilla-s", "type": "lady to", "to": "cassanna", "label": "", "book": null}, {"id": "l155", "from": "nicarra", "type": "lady to", "to": "cassanna", "label": "", "book": null}, {"id": "l156", "from": "lucilla-l", "type": "lady to", "to": "hestaria", "label": "", "book": null}, {"id": "l157", "from": "faustiana", "type": "lady to", "to": "hestaria", "label": "", "book": null}, {"id": "l158", "from": "corinna", "type": "lady to", "to": "hestaria", "label": "", "book": null}, {"id": "l159", "from": "melinna", "type": "lady to", "to": "hestaria", "label": "", "book": null}, {"id": "l160", "from": "hestaria", "type": "lady to", "to": "cassanna", "label": "formerly, before her marriage", "book": null}, {"id": "l161", "from": "valeria", "type": "parent of", "to": "lavrena", "label": "", "book": null}, {"id": "l162", "from": "philomena", "type": "parent of", "to": "narcissa", "label": "", "book": null}, {"id": "l163", "from": "nefeli", "type": "parent of", "to": "alystra", "label": "", "book": null}, {"id": "l164", "from": "lucretia", "type": "parent of", "to": "galene", "label": "", "book": null}, {"id": "l165", "from": "dolessa", "type": "parent of", "to": "lucilla-s", "label": "", "book": null}, {"id": "l166", "from": "selinna", "type": "sibling of", "to": "hestaria", "label": "", "book": null}, {"id": "l167", "from": "demetra", "type": "cousin of", "to": "cassanna", "label": "", "book": null}, {"id": "l168", "from": "corinna", "type": "cousin of", "to": "melinna", "label": "", "book": null}, {"id": "l169", "from": "narcissa", "type": "friend of", "to": "ariadne", "label": "", "book": null}, {"id": "l170", "from": "alystra", "type": "friend of", "to": "ariadne", "label": "", "book": null}, {"id": "l171", "from": "galene", "type": "friend of", "to": "ariadne", "label": "", "book": null}, {"id": "l172", "from": "selene", "type": "friend of", "to": "vestia", "label": "", "book": null}, {"id": "l173", "from": "merope", "type": "friend of", "to": "vestia", "label": "", "book": null}, {"id": "l174", "from": "kallira", "type": "friend of", "to": "vestia", "label": "", "book": null}, {"id": "l175", "from": "thessaly", "type": "friend of", "to": "vestia", "label": "", "book": null}, {"id": "l176", "from": "niobe", "type": "friend of", "to": "vestia", "label": "", "book": null}, {"id": "l177", "from": "aegina", "type": "parent of", "to": "anahira", "label": "", "book": null}, {"id": "l178", "from": "aditya", "type": "parent of", "to": "anahira", "label": "", "book": null}, {"id": "l179", "from": "aegina", "type": "parent of", "to": "arasen", "label": "", "book": null}, {"id": "l180", "from": "aditya", "type": "parent of", "to": "arasen", "label": "", "book": null}, {"id": "l181", "from": "aegina", "type": "parent of", "to": "atara", "label": "", "book": null}, {"id": "l182", "from": "aditya", "type": "parent of", "to": "atara", "label": "", "book": null}, {"id": "l183", "from": "aratus", "type": "parent of", "to": "aeraena", "label": "Book 2", "book": 2}, {"id": "l184", "from": "hestaria", "type": "parent of", "to": "aeraena", "label": "Book 2", "book": 2}, {"id": "l185", "from": "boreas", "type": "parent of", "to": "benedicta", "label": "later", "book": null}, {"id": "l186", "from": "cassanna", "type": "parent of", "to": "benedicta", "label": "later", "book": null}, {"id": "l187", "from": "boreas", "type": "parent of", "to": "beatrice", "label": "later", "book": null}, {"id": "l188", "from": "cassanna", "type": "parent of", "to": "beatrice", "label": "later", "book": null}, {"id": "l189", "from": "chancellor", "type": "parent of", "to": "chancellor-daughter", "label": "", "book": null}, {"id": "l190", "from": "chancellor-daughter", "type": "heir of", "to": "sicyon", "label": "Book 4", "book": 4}, {"id": "l191", "from": "tyrislav", "type": "parent of", "to": "tyrislav-son", "label": "", "book": null}, {"id": "l192", "from": "tyrislav-son", "type": "hostage in", "to": "flame", "label": "Book 3", "book": 3}, {"id": "l193", "from": "vestia", "type": "rules", "to": "flame", "label": "Book 4, queen", "book": 4}]};
+const STORE = "fb-canon-web-v1";
+const TYPES = ["character", "house", "place", "relic", "nation", "faction", "event"];
+const TABS = [
+  { id: "people", name: "People", types: ["character"] },
+  { id: "houses", name: "Houses", types: ["house", "place"] },
+  { id: "relics", name: "Relics", types: ["relic"] },
+  { id: "realms", name: "Nations and groups", types: ["nation", "faction", "event"] },
+  { id: "all", name: "All", types: TYPES },
+];
+const CATS = {
+  family:   { name: "Family", color: "#D9B35A" },
+  marriage: { name: "Marriage and courtship", color: "#EE8A6F" },
+  power:    { name: "Rule and belonging", color: "#7FB59A" },
+  relic:    { name: "Relics", color: "#F0566B" },
+  household:{ name: "Household", color: "#8FC1B0" },
+  ties:     { name: "Other ties", color: "#B8ADA5" },
+};
+// relationship: phrase from the "from" side, phrase from the "to" side, category
+const REL = {
+  "parent of":         { inv: "child of", cat: "family" },
+  "twin of":           { inv: "twin of", cat: "family" },
+  "sibling of":        { inv: "sibling of", cat: "family" },
+  "uncle of":          { inv: "nephew or niece of", cat: "family" },
+  "adopted":           { inv: "adopted by", cat: "family" },
+  "cousin of":         { inv: "cousin of", cat: "family" },
+  "lady to":           { inv: "ladies", cat: "household" },
+  "hostage in":        { inv: "holds as hostage", cat: "power" },
+  "spouse of":         { inv: "spouse of", cat: "marriage" },
+  "secondary wife of": { inv: "has as secondary wife", cat: "marriage" },
+  "betrothed to":      { inv: "betrothed to", cat: "marriage" },
+  "courts":            { inv: "courted by", cat: "marriage" },
+  "partner of":        { inv: "partner of", cat: "marriage" },
+  "rules":             { inv: "ruled by", cat: "power" },
+  "heir of":           { inv: "heir", cat: "power" },
+  "member of":         { inv: "members", cat: "power" },
+  "part of":           { inv: "includes", cat: "power" },
+  "cadet of":          { inv: "cadet branches", cat: "power" },
+  "married into":      { inv: "married in", cat: "power" },
+  "backs":             { inv: "backed by", cat: "power" },
+  "bears":             { inv: "borne by", cat: "relic" },
+  "failed trial":      { inv: "rejected", cat: "relic" },
+  "friend of":         { inv: "friend of", cat: "ties" },
+  "companion of":      { inv: "companion of", cat: "ties" },
+  "supports":          { inv: "supported by", cat: "ties" },
+  "blames":            { inv: "blamed by", cat: "ties" },
+  "rival of":          { inv: "rival of", cat: "ties" },
+  "killed":            { inv: "killed by", cat: "ties" },
+  "owes":              { inv: "owed by", cat: "ties" },
+};
+const rel = (t) => REL[t] || { inv: t + " (other side)", cat: "ties" };
+
+let data, selected = null, tab = "people", query = "", editing = false, asOf = 99, mode = "web";
+const linkOk = (l) => !l.book || l.book <= asOf;
+const entOk = (e) => !e.book || e.book <= asOf;
+const pos = {};
+let view = { x: 0, y: 0, k: 1 };
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const color = (t) => getComputedStyle(document.documentElement).getPropertyValue("--" + t).trim() || "#888";
+const byId = (id) => data.entities.find(e => e.id === id);
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2200); }
+function save() { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} }
+function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+async function load() {
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(STORE)); } catch (e) {}
+  data = local && local.entities ? local : await fetchRepo();
+}
+async function fetchRepo() {
+  try { const r = await fetch("canon.json", { cache: "no-store" }); if (r.ok) return await r.json(); } catch (e) {}
+  return JSON.parse(JSON.stringify(SEED));
+}
+
+/* ---------- filtering ---------- */
+const tabTypes = () => TABS.find(t => t.id === tab).types;
+function matches(e) {
+  if (!tabTypes().includes(e.type) || !entOk(e)) return false;
+  if (!query) return true;
+  return [e.name, e.group, e.summary, e.notes, (e.tags || []).join(" ")].join(" ").toLowerCase().includes(query);
+}
+function neighbours(id, depth) {
+  const seen = new Set([id]); let frontier = [id];
+  for (let d = 0; d < depth; d++) {
+    const next = [];
+    for (const l of data.links.filter(linkOk)) for (const [a, b] of [[l.from, l.to], [l.to, l.from]])
+      if (frontier.includes(a) && !seen.has(b)) { seen.add(b); next.push(b); }
+    frontier = next;
+  }
+  return seen;
+}
+function visibleIds() {
+  const depth = +$("#focus").value;
+  if (depth > 0 && selected && byId(selected)) return neighbours(selected, depth);
+  return new Set(data.entities.filter(entOk).filter(e => !query || [e.name, e.group, e.summary, e.notes].join(" ").toLowerCase().includes(query)).map(e => e.id));
+}
+
+/* ---------- tabs + list ---------- */
+function renderTabs() {
+  $("#tabs").innerHTML = TABS.map(t => `<button type="button" aria-pressed="${t.id === tab}" data-tab="${t.id}">${t.name}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.tab; renderTabs(); renderList(); });
+}
+const openGroups = new Set(["Sparton"]);
+function shortLine(e) {
+  const s = (e.summary || "").split(/(?<=\.)\s/)[0];
+  return s.length > 70 ? s.slice(0, 68) + "…" : s;
+}
+function renderList() {
+  const items = data.entities.filter(matches);
+  if (!items.length) { $("#list").innerHTML = `<div class="empty" style="padding:20px 16px">No entries match. Clear the search or pick another tab.</div>`; return; }
+  const groups = {};
+  for (const e of items) (groups[e.group || "Unsorted"] ||= []).push(e);
+  const names = Object.keys(groups).sort((a, b) => (a === "Sparton" ? -1 : b === "Sparton" ? 1 : a.localeCompare(b)));
+  const selGroup = selected && byId(selected) && (byId(selected).group || "Unsorted");
+  $("#list").innerHTML = names.map(g => {
+    const open = query || names.length < 4 || openGroups.has(g) || g === selGroup;
+    const rows = groups[g].sort((a, b) => a.name.localeCompare(b.name)).map(e =>
+      `<button type="button" class="item" aria-current="${e.id === selected}" data-id="${e.id}"><span class="dot" style="background:${color(e.type)}"></span><span><b>${esc(e.name)}</b><small>${esc(shortLine(e))}</small></span></button>`).join("");
+    return `<details data-g="${esc(g)}" ${open ? "open" : ""}><summary>${esc(g)} <span class="n">${groups[g].length}</span></summary>${rows}</details>`;
+  }).join("");
+  $("#list").querySelectorAll(".item").forEach(el => el.onclick = () => select(el.dataset.id));
+  $("#list").querySelectorAll("details").forEach(d => d.ontoggle = () => { d.open ? openGroups.add(d.dataset.g) : openGroups.delete(d.dataset.g); });
+}
+
+/* ---------- connections from one entry's point of view ---------- */
+function connections(e) {
+  const out = [];
+  for (const l of data.links.filter(linkOk)) {
+    if (l.from === e.id) out.push({ l, other: byId(l.to), phrase: l.type, cat: rel(l.type).cat });
+    else if (l.to === e.id) out.push({ l, other: byId(l.from), phrase: rel(l.type).inv, cat: rel(l.type).cat });
+  }
+  // siblings worked out from shared parents
+  const parents = data.links.filter(l => l.type === "parent of" && l.to === e.id).map(l => l.from);
+  const twins = new Set(out.filter(c => c.phrase === "twin of").map(c => c.other?.id));
+  const kids = {};
+  for (const p of parents) for (const l of data.links) if (l.type === "parent of" && l.from === p && l.to !== e.id) (kids[l.to] ||= new Set()).add(p);
+  for (const [id, ps] of Object.entries(kids)) {
+    if (twins.has(id)) continue;
+    const full = parents.every(p => ps.has(p)) && ps.size === parents.length;
+    out.push({ other: byId(id), phrase: full ? "sibling of" : "half-sibling of", cat: "family", derived: true });
+  }
+  return out.filter(c => c.other && entOk(c.other));
+}
+const pill = (o, note) => `<button type="button" class="pill" data-go="${o.id}"><span class="dot" style="background:${color(o.type)}"></span>${esc(o.name)}${note ? ` <em>${esc(note)}</em>` : ""}</button>`;
+
+/* ---------- detail ---------- */
+function renderDetail() {
+  const e = selected && byId(selected);
+  if (!e) {
+    $("#detail").innerHTML = `<div class="empty"><strong>Pick an entry</strong>Choose someone from the list or the web, or add a new entry.<br><br>${data.entities.length} entries and ${data.links.length} links so far.</div>`;
+    return;
+  }
+  const groupEnt = data.entities.find(x => x.name === e.group || x.name === "House " + e.group || x.id === (e.group || "").toLowerCase());
+  const head = `<h2>${esc(e.name)}</h2>
+    <div class="kind"><span class="dot" style="background:${color(e.type)}"></span>${esc(e.type)}${e.group ? `, ${groupEnt ? `<a href="#" data-go="${groupEnt.id}">${esc(e.group)}</a>` : esc(e.group)}` : ""}</div>`;
+  if (!editing) {
+    const conns = connections(e);
+    const cats = Object.keys(CATS).map(c => {
+      const inCat = conns.filter(x => x.cat === c); if (!inCat.length) return "";
+      const byPhrase = {};
+      for (const x of inCat) (byPhrase[x.phrase] ||= []).push(x);
+      const order = ["child of", "spouse of", "parent of", "sibling of", "twin of", "half-sibling of", "cousin of"];
+      const phrases = Object.keys(byPhrase).sort((a, b) => ((order.indexOf(a) + 1) || 99) - ((order.indexOf(b) + 1) || 99));
+      return `<div class="cat"><h3><i style="background:${CATS[c].color}"></i>${CATS[c].name}</h3>${phrases.map(p =>
+        `<div class="rel"><span class="p">${esc(p)}</span><span class="who">${byPhrase[p].map(x => pill(x.other, x.l?.label)).join("")}</span></div>`).join("")}</div>`;
+    }).join("");
+    $("#detail").innerHTML = `${head}
+      ${e.age != null ? `<p class="muted" style="margin:0 0 6px">${asOf <= 4 ? `Age ${e.age + asOf - 1} in Book ${asOf}` : `Age ${e.age} at the start of Book 1`}</p>` : ""}
+      ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : `<p class="muted">No summary yet.</p>`}
+      ${(e.later || []).filter(x => x.book <= asOf).length ? `<div class="cat"><h3>Through the books</h3>${e.later.filter(x => x.book <= asOf).map(x => `<div class="rel"><span class="p">Book ${x.book}</span><span>${esc(x.text)}</span></div>`).join("")}</div>` : ""}
+      ${e.notes ? `<p class="notes">${esc(e.notes)}</p>` : ""}
+      ${(e.tags || []).length ? `<div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+      <div class="actions"><button type="button" id="btnEdit">Edit entry and links</button></div>
+      ${cats || `<p class="muted" style="margin-top:18px">No connections yet. Choose Edit to add one.</p>`}`;
+    $("#btnEdit").onclick = () => { editing = true; renderDetail(); };
+  } else {
+    renderEditor(e, head);
+  }
+  $("#detail").querySelectorAll("[data-go]").forEach(a => a.onclick = (ev) => { ev.preventDefault(); select(a.dataset.go); });
+}
+
+function renderEditor(e, head) {
+  const links = data.links.filter(l => l.from === e.id || l.to === e.id);
+  const rows = links.map(l => {
+    const outgoing = l.from === e.id, other = byId(outgoing ? l.to : l.from); if (!other) return "";
+    const phrase = outgoing ? l.type : rel(l.type).inv;
+    const note = [l.label, l.book ? "from Book " + l.book : ""].filter(Boolean).join(", ");
+    return `<div class="linkrow"><span class="t">${esc(phrase)}</span><b>${esc(other.name)}</b>${note ? `<span class="lab">${esc(note)}</span>` : ""}<button type="button" data-del="${l.id}" aria-label="Remove link with ${esc(other.name)}">Remove</button></div>`;
+  }).join("") || `<div class="muted">None yet.</div>`;
+  const options = Object.entries(REL).flatMap(([t, r]) => r.inv === t ? [[t + "|f", t]] : [[t + "|f", t], [t + "|r", r.inv]]);
+  $("#detail").innerHTML = `${head}
+    <div class="edit">
+    <label for="f-name">Name</label><input type="text" id="f-name" value="${esc(e.name)}">
+    <div class="row2"><div><label for="f-type">Type</label><select id="f-type">${TYPES.map(t => `<option ${t === e.type ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+    <div><label for="f-group">Group</label><input type="text" id="f-group" value="${esc(e.group)}" list="groups" placeholder="House or nation"></div></div>
+    <datalist id="groups">${[...new Set(data.entities.map(x => x.group).filter(Boolean))].map(g => `<option value="${esc(g)}">`).join("")}</datalist>
+    <div class="row2"><div><label for="f-age">Age at the start of Book 1</label><input type="text" id="f-age" inputmode="numeric" value="${e.age ?? ""}"></div>
+    <div><label for="f-book">First appears in</label><select id="f-book"><option value="">From the start</option>${[1,2,3,4].map(b => `<option value="${b}" ${e.book === b ? "selected" : ""}>Book ${b}</option>`).join("")}</select></div></div>
+    <label for="f-summary">Summary</label><textarea id="f-summary" rows="4">${esc(e.summary)}</textarea>
+    <label for="f-notes">Notes</label><textarea id="f-notes" rows="4" placeholder="Open questions, chapter references, anything else">${esc(e.notes)}</textarea>
+    <label for="f-later">Through the books, one per line as "3: what happens"</label><textarea id="f-later" rows="3">${esc((e.later || []).map(x => x.book + ": " + x.text).join("\n"))}</textarea>
+    <label for="f-tags">Tags, separated by commas</label><input type="text" id="f-tags" value="${esc((e.tags || []).join(", "))}">
+    <h3>Add a connection</h3>
+    <div class="builder">
+      <div class="sentence"><b>${esc(e.name)} is</b>
+        <select id="nl-type" aria-label="Relationship">${options.map(([v, label]) => `<option value="${v}">${esc(label)}</option>`).join("")}<option value="custom">something else…</option></select></div>
+      <input type="text" id="nl-custom" aria-label="Custom relationship" placeholder="Describe the relationship, e.g. sworn to" hidden>
+      <input type="text" id="nl-to" list="entnames" aria-label="Connected entry" placeholder="Who or what (start typing a name)">
+      <div class="row2"><input type="text" id="nl-label" aria-label="Note" placeholder="Note, optional (e.g. broken)">
+      <select id="nl-book" aria-label="From which book"><option value="">True from the start</option>${[1,2,3,4].map(b => `<option value="${b}">From Book ${b}</option>`).join("")}</select></div>
+      <button type="button" class="primary" id="nl-add">Add connection</button>
+    </div>
+    <datalist id="entnames">${data.entities.filter(x => x.id !== e.id).map(x => `<option value="${esc(x.name)}">`).join("")}</datalist>
+    <h3>Current connections</h3>${rows}
+    <div class="actions" style="margin-top:22px"><button type="button" id="btnDone">Done editing</button><span class="spacer"></span><button type="button" class="quiet danger" id="f-delete">Delete ${esc(e.name)}</button></div>
+    </div>`;
+  const bind = (id, key, fn) => $(id).addEventListener("input", ev => { e[key] = fn ? fn(ev.target.value) : ev.target.value; save(); softRefresh(); });
+  bind("#f-name", "name"); bind("#f-group", "group"); bind("#f-summary", "summary"); bind("#f-notes", "notes");
+  bind("#f-tags", "tags", v => v.split(",").map(s => s.trim()).filter(Boolean));
+  bind("#f-age", "age", v => v.trim() === "" || isNaN(+v) ? null : +v);
+  bind("#f-later", "later", v => v.split("\n").map(line => { const m = line.match(/^\s*(\d)\s*[:.-]\s*(.+)$/); return m ? { book: +m[1], text: m[2].trim() } : null; }).filter(Boolean));
+  $("#f-book").onchange = ev => { e.book = ev.target.value ? +ev.target.value : null; save(); };
+  $("#f-type").onchange = ev => { e.type = ev.target.value; save(); renderAll(); };
+  $("#nl-type").onchange = ev => { $("#nl-custom").hidden = ev.target.value !== "custom"; };
+  $("#detail").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { data.links = data.links.filter(l => l.id !== b.dataset.del); save(); renderAll(); toast("Connection removed"); });
+  $("#nl-add").onclick = () => {
+    const name = $("#nl-to").value.trim();
+    const target = data.entities.find(x => x.name.toLowerCase() === name.toLowerCase());
+    if (!target) { toast(name ? `No entry is named "${name}". Pick one from the suggestions.` : "Choose who or what to connect to."); return; }
+    let [type, dir] = $("#nl-type").value.split("|");
+    if (type === "custom") { type = $("#nl-custom").value.trim(); dir = "f"; if (!type) { toast("Describe the relationship first."); return; } }
+    const link = dir === "r" ? { from: target.id, to: e.id } : { from: e.id, to: target.id };
+    if (data.links.some(l => l.from === link.from && l.to === link.to && l.type === type)) { toast("They're already connected that way."); return; }
+    data.links.push({ id: uid("l"), ...link, type, label: $("#nl-label").value.trim(), book: $("#nl-book").value ? +$("#nl-book").value : null });
+    save(); renderAll(); toast(`Connected ${e.name} and ${target.name}`);
+  };
+  $("#btnDone").onclick = () => { editing = false; renderAll(); };
+  $("#f-delete").onclick = () => {
+    if (!confirm(`Delete "${e.name}" and all its connections?`)) return;
+    data.entities = data.entities.filter(x => x.id !== e.id);
+    data.links = data.links.filter(l => l.from !== e.id && l.to !== e.id);
+    selected = null; editing = false; save(); renderAll(); toast("Entry deleted");
+  };
+}
+let softTimer;
+function softRefresh() { clearTimeout(softTimer); softTimer = setTimeout(() => { renderList(); renderGraph(false); const h = $("#detail h2"); if (h) h.textContent = byId(selected)?.name || ""; }, 250); }
+
+/* ---------- graph ---------- */
+const svg = $("#graph");
+let sim = { running: false, alpha: 0 };
+function renderLegend() {
+  $("#legend").innerHTML = Object.values(CATS).map(c => `<div><i style="background:${c.color}"></i>${c.name}</div>`).join("") + `<p>Drag to pan, scroll to zoom.<br>Hover a name to trace its links.</p>`;
+}
+function renderGraph(reheat = true) {
+  const ids = visibleIds();
+  const nodes = data.entities.filter(e => ids.has(e.id));
+  if (mode === "tree") return renderTree();
+  $("#focus").disabled = false;
+  const links = data.links.filter(l => linkOk(l) && ids.has(l.from) && ids.has(l.to));
+  const { width, height } = svg.getBoundingClientRect();
+  for (const n of nodes) if (!pos[n.id]) {
+    const anchor = links.find(l => (l.from === n.id && pos[l.to]) || (l.to === n.id && pos[l.from]));
+    const p = anchor ? pos[anchor.from === n.id ? anchor.to : anchor.from] : { x: width / 2, y: height / 2 };
+    pos[n.id] = { x: p.x + (Math.random() - .5) * 80, y: p.y + (Math.random() - .5) * 80, vx: 0, vy: 0 };
+  }
+  const showLabels = $("#showLabels").checked;
+  $("#edges").innerHTML = links.map(l => `<line class="edge ${selected && (l.from === selected || l.to === selected) ? "hi" : ""}" stroke="${CATS[rel(l.type).cat].color}" data-a="${l.from}" data-b="${l.to}"><title>${esc((byId(l.from)?.name || "") + " " + l.type + " " + (byId(l.to)?.name || ""))}</title></line>`).join("");
+  $("#edgeLabels").innerHTML = showLabels ? links.map(l => `<text class="edge-label" text-anchor="middle">${esc(l.type)}</text>`).join("") : "";
+  $("#nodes").innerHTML = nodes.map(n => {
+    const r = (n.type === "nation" ? 13 : n.type === "house" ? 10 : n.type === "relic" ? 8 : 7) + (n.id === selected ? 4 : 0);
+    return `<g class="node ${n.id === selected ? "sel" : ""}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.name)}"><circle r="${r}" fill="${color(n.type)}"></circle><text x="${r + 4}" y="4">${esc(n.name)}</text></g>`;
+  }).join("");
+  sim.nodes = nodes; sim.links = links;
+  bindNodes();
+  if (reheat) heat(0.9); else draw();
+}
+/* ---------- family tree ---------- */
+const FAMILY_UP = { "parent of": 1, "adopted": 1 }, FAMILY_SAME = { "spouse of": 1, "secondary wife of": 1, "twin of": 1, "sibling of": 1, "partner of": 1 };
+let treeEdges = [];
+function renderTree() {
+  $("#focus").disabled = true;
+  const root = selected && byId(selected) ? selected : null;
+  if (!root) { $("#edges").innerHTML = $("#edgeLabels").innerHTML = ""; $("#nodes").innerHTML = `<text x="40" y="60" fill="#F3E9DA">Pick a person to see their family tree.</text>`; sim.nodes = []; sim.links = []; return; }
+  const fam = data.links.filter(l => linkOk(l) && (FAMILY_UP[l.type] || FAMILY_SAME[l.type]));
+  const gen = { [root]: 0 }, role = { [root]: "line" }, q = [root];
+  const add = (id, g, r) => { if (id in gen || g < -2 || g > 2 || !entOk(byId(id) || {})) return; gen[id] = g; role[id] = r; q.push(id); };
+  while (q.length) {
+    const id = q.shift(), g = gen[id], r = role[id];
+    if (r === "spouse" || r === "leaf") continue;
+    for (const l of fam) {
+      const out = l.from === id, other = out ? l.to : l.from;
+      if (!out && l.to !== id) continue;
+      if (FAMILY_UP[l.type]) {
+        if (!out) add(other, g - 1, "up");                        // a parent
+        else if (r === "line") add(other, g + 1, "line");         // own line's children
+        else if (r === "up" && g + 1 === 0) add(other, 0, "line");   // siblings and half-siblings
+      } else if (l.type === "spouse of" || l.type === "secondary wife of" || l.type === "partner of") {
+        add(other, g, "spouse");
+      } else if (r === "line") add(other, g, "line");             // twins, siblings
+    }
+  }
+  const rows = {};
+  for (const [id, g] of Object.entries(gen)) (rows[g] ||= []).push(id);
+  const gens = Object.keys(rows).map(Number).sort((a, b) => a - b);
+  const xs = {};
+  const parentsOf = (id) => fam.filter(l => FAMILY_UP[l.type] && l.to === id).map(l => l.from).filter(p => p in gen);
+  const childrenOf = (id) => fam.filter(l => FAMILY_UP[l.type] && l.from === id).map(l => l.to).filter(c => c in gen);
+  const spousesOf = (id) => fam.filter(l => (l.type === "spouse of" || l.type === "secondary wife of" || l.type === "partner of") && (l.from === id || l.to === id)).map(l => l.from === id ? l.to : l.from).filter(s => s in gen && gen[s] === gen[id]);
+  const place = (row) => row.forEach((id, i) => xs[id] = (i - (row.length - 1) / 2) * 118);
+  gens.forEach(g => place(rows[g]));
+  for (let pass = 0; pass < 4; pass++) {
+    for (const g of gens) {
+      const row = rows[g];
+      const key = (id) => { const ns = [...parentsOf(id), ...childrenOf(id)]; return ns.length ? ns.reduce((s, n) => s + xs[n], 0) / ns.length : xs[id]; };
+      row.sort((a, b) => key(a) - key(b));
+      const ordered = [];
+      for (const id of row) { if (ordered.includes(id)) continue; ordered.push(id); for (const sp of spousesOf(id)) if (!ordered.includes(sp)) ordered.push(sp); }
+      rows[g] = ordered; place(ordered);
+    }
+  }
+  const { width, height } = svg.getBoundingClientRect();
+  const yOf = (g) => height / 2 + g * 140;
+  for (const id in gen) pos[id] = { x: width / 2 + xs[id], y: yOf(gen[id]), vx: 0, vy: 0 };
+  const nodes = Object.keys(gen).map(byId);
+  treeEdges = fam.filter(l => l.from in gen && l.to in gen && (FAMILY_UP[l.type] ? gen[l.to] === gen[l.from] + 1 : gen[l.to] === gen[l.from]));
+  $("#edges").innerHTML = treeEdges.map(l => {
+    const a = pos[l.from], b = pos[l.to];
+    if (FAMILY_UP[l.type]) { const my = (a.y + b.y) / 2; return `<path class="edge hi" fill="none" stroke="${CATS.family.color}" d="M${a.x},${a.y + 10} V${my} H${b.x} V${b.y - 10}"><title>${esc(byId(l.from).name + " " + l.type + " " + byId(l.to).name)}</title></path>`; }
+    return `<line class="edge hi" stroke="${CATS[rel(l.type).cat].color}" stroke-dasharray="${l.type === "spouse of" || l.type === "secondary wife of" ? "" : "4 4"}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"><title>${esc(byId(l.from).name + " " + l.type + " " + byId(l.to).name)}</title></line>`;
+  }).join("");
+  $("#edgeLabels").innerHTML = "";
+  $("#nodes").innerHTML = nodes.map(n => {
+    const r = n.id === selected ? 11 : 8;
+    const age = n.age != null ? (asOf <= 4 ? n.age + asOf - 1 : n.age) : null;
+    return `<g class="node tree ${n.id === selected ? "sel" : ""}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.name)}" transform="translate(${pos[n.id].x},${pos[n.id].y})"><circle r="${r}" fill="${color(n.type)}"></circle><text text-anchor="middle" y="${r + 16}">${esc(n.name)}</text>${age != null ? `<text class="sub" text-anchor="middle" y="${r + 30}">${age}</text>` : ""}</g>`;
+  }).join("");
+  sim.nodes = nodes; sim.links = []; sim.alpha = 0;
+  for (const g of $("#nodes").children) {
+    g.onclick = () => select(g.dataset.id);
+    g.onkeydown = k => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); select(g.dataset.id); } };
+  }
+  $("#viewport").setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`);
+}
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function heat(a) {
+  sim.alpha = Math.max(sim.alpha, a);
+  if (reduced) { sim.still = true; while (sim.alpha > 0.02) tick(); sim.still = false; draw(); return; }
+  if (!sim.running) { sim.running = true; requestAnimationFrame(tick); }
+}
+function tick() {
+  const ns = sim.nodes || [], ls = sim.links || [];
+  const { width, height } = svg.getBoundingClientRect();
+  const cx = width / 2, cy = height / 2, a = sim.alpha;
+  for (let i = 0; i < ns.length; i++) {
+    const p = pos[ns[i].id];
+    for (let j = i + 1; j < ns.length; j++) {
+      const q = pos[ns[j].id];
+      let dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy + 0.01;
+      if (d2 > 160000) continue;
+      const f = 1100 / d2 * a; dx *= f; dy *= f;
+      p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy;
+    }
+    p.vx += (cx - p.x) * 0.004 * a; p.vy += (cy - p.y) * 0.004 * a;
+  }
+  for (const l of ls) {
+    const p = pos[l.from], q = pos[l.to];
+    const dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+    const f = (d - 90) / d * 0.05 * a;
+    p.vx += dx * f; p.vy += dy * f; q.vx -= dx * f; q.vy -= dy * f;
+  }
+  for (const n of ns) { const p = pos[n.id]; if (p.fixed) { p.vx = p.vy = 0; continue; } p.vx *= 0.6; p.vy *= 0.6; p.x += p.vx; p.y += p.vy; }
+  sim.alpha *= 0.985;
+  if (sim.still) return;
+  draw();
+  if (sim.alpha > 0.02) requestAnimationFrame(tick); else sim.running = false;
+}
+function draw() {
+  if (mode === "tree") { $("#viewport").setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`); return; }
+  $("#viewport").setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`);
+  const lines = $("#edges").children, labels = $("#edgeLabels").children;
+  (sim.links || []).forEach((l, i) => {
+    const p = pos[l.from], q = pos[l.to], el = lines[i]; if (!el) return;
+    el.setAttribute("x1", p.x); el.setAttribute("y1", p.y); el.setAttribute("x2", q.x); el.setAttribute("y2", q.y);
+    if (labels[i]) { labels[i].setAttribute("x", (p.x + q.x) / 2); labels[i].setAttribute("y", (p.y + q.y) / 2 - 3); }
+  });
+  for (const g of $("#nodes").children) { const p = pos[g.dataset.id]; g.setAttribute("transform", `translate(${p.x},${p.y})`); }
+}
+function toWorld(ev) { const r = svg.getBoundingClientRect(); return { x: (ev.clientX - r.left - view.x) / view.k, y: (ev.clientY - r.top - view.y) / view.k }; }
+function hover(id) {
+  if (!id) { svg.classList.remove("hovering"); return; }
+  const near = new Set([id]);
+  for (const el of $("#edges").children) {
+    const on = el.dataset.a === id || el.dataset.b === id; el.classList.toggle("hov", on);
+    if (on) { near.add(el.dataset.a); near.add(el.dataset.b); }
+  }
+  for (const g of $("#nodes").children) g.classList.toggle("fade", !near.has(g.dataset.id));
+  svg.classList.add("hovering");
+}
+function bindNodes() {
+  for (const g of $("#nodes").children) {
+    g.onkeydown = k => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); select(g.dataset.id); } };
+    g.onpointerenter = () => hover(g.dataset.id);
+    g.onpointerleave = () => hover(null);
+    g.onfocus = () => hover(g.dataset.id); g.onblur = () => hover(null);
+    g.onpointerdown = ev => {
+      ev.stopPropagation(); const id = g.dataset.id, p = pos[id]; let moved = false;
+      g.setPointerCapture(ev.pointerId); p.fixed = true;
+      g.onpointermove = m => { const w = toWorld(m); if (Math.hypot(w.x - p.x, w.y - p.y) > 2) moved = true; p.x = w.x; p.y = w.y; heat(0.3); draw(); };
+      g.onpointerup = () => { g.onpointermove = null; p.fixed = false; if (!moved) select(id); };
+    };
+  }
+}
+svg.addEventListener("pointerdown", ev => {
+  const start = { x: ev.clientX - view.x, y: ev.clientY - view.y }; svg.classList.add("panning");
+  const move = m => { view.x = m.clientX - start.x; view.y = m.clientY - start.y; draw(); };
+  const up = () => { svg.classList.remove("panning"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+  window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+});
+svg.addEventListener("wheel", ev => {
+  ev.preventDefault(); const r = svg.getBoundingClientRect();
+  const mx = ev.clientX - r.left, my = ev.clientY - r.top, k = Math.min(3, Math.max(0.2, view.k * (ev.deltaY < 0 ? 1.1 : 0.9)));
+  view.x = mx - (mx - view.x) * k / view.k; view.y = my - (my - view.y) * k / view.k; view.k = k; draw();
+}, { passive: false });
+function fit() {
+  const ns = sim.nodes || []; if (!ns.length) return;
+  if (mode === "tree") {
+    const xs = ns.map(n => pos[n.id].x), ys = ns.map(n => pos[n.id].y), { width, height } = svg.getBoundingClientRect();
+    const w = Math.max(...xs) - Math.min(...xs) + 140, h = Math.max(...ys) - Math.min(...ys) + 120;
+    view.k = Math.max(0.75, Math.min(1.3, width / w, height / h));
+    const c = pos[selected] || { x: (Math.max(...xs) + Math.min(...xs)) / 2 }, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+    view.x = width / 2 - c.x * view.k; view.y = height / 2 - cy * view.k; draw(); return;
+  }
+  const xs = ns.map(n => pos[n.id].x), ys = ns.map(n => pos[n.id].y);
+  const minX = Math.min(...xs) - 60, maxX = Math.max(...xs) + 150, minY = Math.min(...ys) - 50, maxY = Math.max(...ys) + 50;
+  const { width, height } = svg.getBoundingClientRect();
+  view.k = Math.min(1.6, width / (maxX - minX), height / (maxY - minY));
+  view.x = -minX * view.k + (width - (maxX - minX) * view.k) / 2; view.y = -minY * view.k + (height - (maxY - minY) * view.k) / 2; draw();
+}
+
+/* ---------- actions ---------- */
+function select(id) {
+  if (id !== selected) editing = false;
+  selected = id;
+  const e = byId(id); if (e) { const t = TABS.find(t => t.id !== "all" && t.types.includes(e.type)); if (t && !tabTypes().includes(e.type)) tab = t.id; }
+  renderAll();
+  if (mode === "tree") setTimeout(fit, 30); else if (+$("#focus").value > 0) setTimeout(fit, reduced ? 0 : 900);
+}
+function renderAll() { renderTabs(); renderList(); renderDetail(); renderGraph(); }
+
+$("#search").addEventListener("input", ev => { query = ev.target.value.trim().toLowerCase(); if (query) tab = "all"; renderTabs(); renderList(); });
+$("#focus").onchange = () => { renderGraph(); setTimeout(fit, reduced ? 0 : 900); };
+$("#viewMode").onchange = ev => { mode = ev.target.value; for (const k in pos) delete pos[k]; renderGraph(); setTimeout(fit, mode === "tree" || reduced ? 30 : 900); };
+$("#asOf").onchange = ev => { asOf = +ev.target.value; renderAll(); };
+$("#showLabels").onchange = () => renderGraph(false);
+$("#btnFit").onclick = fit;
+$("#btnNew").onclick = () => {
+  const e = { id: uid("e"), name: "New entry", type: "character", group: "", summary: "", notes: "", tags: [] };
+  data.entities.push(e); save(); selected = e.id; editing = true; renderAll(); setTimeout(() => $("#f-name").select(), 0);
+};
+$("#btnExport").onclick = () => {
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "canon.json"; a.click();
+  toast("Exported canon.json. Upload it to your repo to publish.");
+};
+$("#btnImport").onclick = () => $("#fileInput").click();
+$("#fileInput").onchange = async ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d.entities || !d.links) throw 0; data = d; selected = null; save(); renderAll(); toast("Imported"); }
+  catch (e) { toast("That file isn't a canon.json export, so nothing changed."); }
+  ev.target.value = "";
+};
+$("#btnReset").onclick = async () => {
+  if (!confirm("Reset to the published canon? Edits saved only in this browser will be lost.")) return;
+  try { localStorage.removeItem(STORE); } catch (e) {}
+  data = await fetchRepo(); selected = null; editing = false; renderAll(); setTimeout(fit, 1200); toast("Reset to the published canon");
+};
+window.addEventListener("resize", () => draw());
+document.addEventListener("keydown", k => { if (k.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { k.preventDefault(); $("#search").focus(); } });
+
+load().then(() => {
+  document.title = data.title || document.title; $("#title").textContent = data.title || "Canon Web";
+  renderLegend();
+  selected = byId("rhielle") ? "rhielle" : null;
+  renderAll(); setTimeout(fit, reduced ? 0 : 1200);
+});
+</script>
+</body>
+</html>

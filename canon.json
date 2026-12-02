@@ -1,0 +1,3125 @@
+{
+ "version": 1,
+ "title": "Flame and Bloom: Canon Web",
+ "entities": [
+  {
+   "id": "flame",
+   "name": "Kingdom of Flame",
+   "type": "nation",
+   "group": "",
+   "summary": "Fire path. Greek/Roman names, Chinese-inspired court. Ruled by the Sparton dynasty.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "bloom",
+   "name": "Bloom",
+   "type": "nation",
+   "group": "",
+   "summary": "Water and plants. An oligarchy of sacred families; strongly pro-magic, rejects polygamy.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "stone",
+   "name": "Stone",
+   "type": "nation",
+   "group": "",
+   "summary": "Moving stone. Elective monarchy (the strongest noble becomes king); militaristic, strictly monogamous.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "gale",
+   "name": "Gale",
+   "type": "nation",
+   "group": "",
+   "summary": "Wind. A scattered democracy northwest of Flame.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "veil",
+   "name": "Veil",
+   "type": "nation",
+   "group": "",
+   "summary": "The most magical nation, tied to the moon. A theocracy led by the Sultaness.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "sparton",
+   "name": "House Sparton",
+   "type": "house",
+   "group": "Flame",
+   "summary": "The royal dynasty. Heirs are named after bonding a Relic.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "neleonid",
+   "name": "Neleonid branch",
+   "type": "house",
+   "group": "Flame",
+   "summary": "The most senior Sparton cadet branch, descended from Prince Neleon.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "crownlands",
+   "name": "Crownlands",
+   "type": "house",
+   "group": "Flame",
+   "summary": "The Crown's own lands: the counties of Pitane, Mesoa, Limnae, Cynosura and Amyclae.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "corinth",
+   "name": "Corinth",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Grand Duchy. Very old family; growing wealth from rebellion spoils, land from Megara and Syracuse, and Bloom trade. Backs Boreas. Holds the Treasurer and Lord Admiral seats.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "athene",
+   "name": "Athene",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Grand Duchy. Very good location for foreign relations but self-contained; Grand Duke Apollon wants to open up.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Grand Duchy. Military tradition; neutral, keeps the peace.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "tegea",
+   "name": "Tegea",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Duchy. Ritual and divination; disgraced since the scandal with Maera and Aegina.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "mantine",
+   "name": "Mantine",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Duchy raised from the split of Syracuse; Rheaelle's family. The Crown is accused of favouring it.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "olbia",
+   "name": "Olbia",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Duchy. Syracuse cadet line; resents the Crown and Mantine, mostly absent from court.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "olynthos",
+   "name": "Olynthos",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Duchy bordering Stone (with a wall). Oryon is the last of his house.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "megara",
+   "name": "Megara",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Duchy. Backed Promacus and lost land to Corinth; warned it can be replaced, like Syracuse.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "erythrae",
+   "name": "Erythrae",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Duchy where Stone and Bloom meet; ruled by a duchess. Ajax died on its stretch of the border.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "sicyon",
+   "name": "Sicyon",
+   "type": "house",
+   "group": "Flame",
+   "summary": "Duchy. Administration; the Chancellor's house. Includes the viscounty of Asopia.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "virelle",
+   "name": "House Virelle",
+   "type": "house",
+   "group": "Bloom",
+   "summary": "Sacred Bloom family with its own Relic, known for bright red hair. Lands just over the border from Megara.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "koranos",
+   "name": "Koranos II",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "King of Flame. Bears the Sparton Crown. Twin of Theiane.",
+   "later": [],
+   "age": 60,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "theiane",
+   "name": "Theiane",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Koranos's younger twin; Grand Princess.",
+   "later": [],
+   "age": 60,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "rheaelle",
+   "name": "Rheaelle",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Queen, from Mantine. Bonded the Helaenic Earrings by accident at 13. Reformer: higher marriage age, limits on fostering, a mother's say in matches.",
+   "later": [],
+   "age": 54,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "philarra",
+   "name": "Philarra",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Koranos's secondary wife, from Corinth; Cassanna's aunt. Passed over as queen for Rheaelle.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "aphria",
+   "name": "Aphria",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "First Princess, Philarra's elder daughter. Princess-High Priestess in Tegea.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "dolessa",
+   "name": "Dolessa",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Third Princess, Philarra's daughter. Countess of Solygia in Corinth; not very loyal to the Crown.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "gaiane",
+   "name": "Gaiane",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Second Princess. Fostered in Thebes; married Amphion, heir of Thebes.",
+   "later": [],
+   "age": 37,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "ajax",
+   "name": "Ajax",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "First Prince and Crown Prince. Bore the War Bracer. One of the Old Seven; remembered as 'Ajax the Great'.",
+   "later": [
+    {
+     "book": 1,
+     "text": "Dies on the Erythrae stretch of the Stone border."
+    }
+   ],
+   "age": 36,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "boreas",
+   "name": "Boreas",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Second Prince. Bears the Ruby Armlet. Raised to be Ajax's second.",
+   "later": [],
+   "age": 34,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "maera",
+   "name": "Maera",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Fourth Princess. Became a priestess after the Tegea scandal.",
+   "later": [],
+   "age": 32,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "aegina",
+   "name": "Aegina",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Fifth Princess. Married Aditya of Veil for love; died in childbirth four years before the story.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "aratus",
+   "name": "Aratus",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Third Prince. Away travelling at the start; returns after Ajax's death.",
+   "later": [],
+   "age": 27,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "cyrena",
+   "name": "Cyrena",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Sixth Princess, Evadne's older twin. Went to Stone in Thalia's place and married Miroslav.",
+   "later": [],
+   "age": 21,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "evadne",
+   "name": "Evadne",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Seventh Princess, Cyrena's younger twin. Married Augustus of Astacus.",
+   "later": [],
+   "age": 21,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "thalia",
+   "name": "Thalia",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Eighth Princess, 'Lia'. Ran away rather than marry Miroslav.",
+   "later": [],
+   "age": 18,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "vestia",
+   "name": "Vestia",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Ninth Princess, 'Tia'. Deuteragonist. Lives in Thalia's shadow; wants influence and doesn't want to marry away from the capital.",
+   "later": [
+    {
+     "book": 1,
+     "text": "Follows Rhielle to Bloom and bonds Almencia's Pendant by accident."
+    },
+    {
+     "book": 3,
+     "text": "Hadrian prompts her to put herself forward as heir."
+    },
+    {
+     "book": 4,
+     "text": "Named heir on Koranos's deathbed; crowned midway through Book 4; marries Hadrian."
+    }
+   ],
+   "age": 16,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "ianthe",
+   "name": "Ianthe",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Tenth Princess.",
+   "later": [],
+   "age": 14,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "cleona",
+   "name": "Cleona",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Eleventh Princess.",
+   "later": [],
+   "age": 13,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "melina",
+   "name": "Melina",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Twelfth Princess, the youngest; babied by Rheaelle.",
+   "later": [],
+   "age": 10,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "juliette",
+   "name": "Juliette",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Crown Princess, born a Virelle of Bloom. One of the Old Seven. Wears mourning white after Ajax dies.",
+   "later": [],
+   "age": 33,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "rhielle",
+   "name": "Rhielle",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Protagonist. Ajax's eldest; Flame/Bloom dual-path, with weak Flame.",
+   "later": [
+    {
+     "book": 1,
+     "text": "Fails the Pendant trial, takes the Pendant and runs to Bloom."
+    },
+    {
+     "book": 3,
+     "text": "Leads the Stone mission; recovers the War Bracer."
+    },
+    {
+     "book": 4,
+     "text": "Renounces her claim in Ariadne's favour early in Book 4; leaves to adventure with Elvander."
+    }
+   ],
+   "age": 15,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "ariadne",
+   "name": "Ariadne",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Deuteragonist. Ajax's second daughter; loves gossip, meticulous.",
+   "later": [
+    {
+     "book": 4,
+     "text": "Bonds Corinthia's Ring; marries Meletios and becomes future Grand Duchess of Athene."
+    }
+   ],
+   "age": 13,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "hebeline",
+   "name": "Hebeline",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Ajax's youngest, 'born in white'.",
+   "later": [
+    {
+     "book": 1,
+     "text": "Born after Ajax's death, at the end of Book 1."
+    }
+   ],
+   "age": null,
+   "book": 1,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "cassanna",
+   "name": "Cassanna",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Princess Consort, born in Corinth; raised to be queen. Never a villain.",
+   "later": [],
+   "age": 30,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "castor",
+   "name": "Castor",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Boreas's son, Cadmus's twin. Seen as the perfect heir but too meek.",
+   "later": [],
+   "age": 12,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "cadmus",
+   "name": "Cadmus",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Boreas's son, Castor's twin.",
+   "later": [
+    {
+     "book": 3,
+     "text": "Joins Rhielle on the Stone mission."
+    }
+   ],
+   "age": 12,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "caenaeus",
+   "name": "Caenaeus",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Boreas's son.",
+   "later": [],
+   "age": 7,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "bernice",
+   "name": "Bernice",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Boreas's daughter.",
+   "later": [],
+   "age": 4,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "hestaria",
+   "name": "Hestaria",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Aratus's wife, of Corcyra (Corinth). Ambitious; Cassanna's biggest supporter.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "hermaia",
+   "name": "Hermaia of Sparton",
+   "type": "character",
+   "group": "Neleonid",
+   "summary": "Vestia's closest friend and kinswoman; follows her as her lady when she marries.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "gd-corinth",
+   "name": "Grand Duke of Corinth",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Unnamed. Philarra's brother; wants his daughter's children on the throne.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "helaena",
+   "name": "Helaena of Tennea",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "The Grand Duke's primary wife; keeps the other wives in check.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "lysander",
+   "name": "Lysander",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Heir to Corinth; married to an Olbian girl.",
+   "later": [],
+   "age": 24,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "penelope",
+   "name": "Penelope",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Cassanna's sister; married to the heir of Megara.",
+   "later": [],
+   "age": 28,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "theophania",
+   "name": "Theophania",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Cassanna's half-sister, by a secondary wife.",
+   "later": [],
+   "age": 21,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "sebastan",
+   "name": "Sebastan",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Cassanna's half-brother, by a secondary wife.",
+   "later": [],
+   "age": 20,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "apollon",
+   "name": "Apollon",
+   "type": "character",
+   "group": "Athene",
+   "summary": "Grand Duke of Athene. Has quite a few (mutually hostile) wives and married all his daughters strategically.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "meletios",
+   "name": "Meletios",
+   "type": "character",
+   "group": "Athene",
+   "summary": "Apollon's only son, by a secondary wife (Decelea). Brought to court near the princesses.",
+   "later": [
+    {
+     "book": 4,
+     "text": "Marries Ariadne."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "hespera",
+   "name": "Hespera",
+   "type": "character",
+   "group": "Athene",
+   "summary": "Apollon's daughter by a secondary wife; married a Veil official under Ajax's Veil agreement.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "heliaena",
+   "name": "Heliaena",
+   "type": "character",
+   "group": "Athene",
+   "summary": "Apollon's daughter; the eldest unmarried one when Oryon visits.",
+   "later": [
+    {
+     "book": 3,
+     "text": "Marries Oryon at Apollon's suggestion."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "amphion",
+   "name": "Amphion",
+   "type": "character",
+   "group": "Thebes",
+   "summary": "Heir of Thebes; Gaiane's husband. No secondary wives.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "zethus",
+   "name": "Zethus",
+   "type": "character",
+   "group": "Thebes",
+   "summary": "King's Martial on the council; grew up with Ajax.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "franciscus",
+   "name": "Franciscus",
+   "type": "character",
+   "group": "Tegea",
+   "summary": "Duke of Tegea. Jilted Maera for Aegina; now has only lower-ranked secondary wives.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "myrrihina",
+   "name": "Myrrihina of Pallantia",
+   "type": "character",
+   "group": "Tegea",
+   "summary": "A baron's daughter; Franciscus's young wife.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "iaphetus",
+   "name": "Iaphetus",
+   "type": "character",
+   "group": "Mantine",
+   "summary": "Duke of Mantine, Rheaelle's brother. Has secondary wives; perhaps unpopular.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "oryon",
+   "name": "Oryon",
+   "type": "character",
+   "group": "Olynthos",
+   "summary": "Duke of Olynthos, the last of his house, just out of a regency. Courts Vestia.",
+   "later": [
+    {
+     "book": 3,
+     "text": "Ends things with Vestia early in Book 3; later marries Heliaena."
+    }
+   ],
+   "age": 19,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "tethyra",
+   "name": "Tethyra of Stagira",
+   "type": "character",
+   "group": "Olynthos",
+   "summary": "Koranos's older sister, married to the Marquis of Stagira.",
+   "later": [],
+   "age": 63,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "polyhymnia",
+   "name": "Polyhymnia",
+   "type": "character",
+   "group": "Erythrae",
+   "summary": "Duchess of Erythrae; had only one child on purpose.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "asteria",
+   "name": "Asteria",
+   "type": "character",
+   "group": "Erythrae",
+   "summary": "Heir of Erythrae.",
+   "later": [
+    {
+     "book": 1,
+     "text": "Brings Ajax's body home herself; blames Stone."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "chancellor",
+   "name": "The Chancellor",
+   "type": "character",
+   "group": "Sicyon",
+   "summary": "Duke of Sicyon and Koranos's right hand; has one daughter, who lives in Sicyon.",
+   "later": [
+    {
+     "book": 3,
+     "text": "Adopts Hadrian as his heir."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "hadrian",
+   "name": "Hadrian",
+   "type": "character",
+   "group": "Sicyon",
+   "summary": "Archivist at court; scholarly, ambitious, and in love with Vestia.",
+   "later": [
+    {
+     "book": 3,
+     "text": "Adopted as the Chancellor's heir; courts Vestia."
+    },
+    {
+     "book": 4,
+     "text": "Becomes King Consort; the Chancellor's daughter becomes heir to Sicyon instead."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "augustus",
+   "name": "Augustus of Astacus",
+   "type": "character",
+   "group": "Megara",
+   "summary": "Evadne's husband; Astacus is the Crown's loyal alternative to Megara.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "lavrena",
+   "name": "Lavrena of Nestane",
+   "type": "character",
+   "group": "Mantine",
+   "summary": "Rhielle's only real friend.",
+   "later": [],
+   "age": 15,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "marguerite",
+   "name": "Marguerite Virelle",
+   "type": "character",
+   "group": "Virelle",
+   "summary": "Juliette's eldest sister.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "elvander",
+   "name": "Elvander",
+   "type": "character",
+   "group": "Bloom",
+   "summary": "Bloom-path son of a pathless family; an adventurer who wants Bloom's council to grant him a surname.",
+   "later": [
+    {
+     "book": 1,
+     "text": "Meets Rhielle and helps her for pay."
+    },
+    {
+     "book": 4,
+     "text": "Bonds the new Bloom Relic."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "tyrislav",
+   "name": "Tyrislav",
+   "type": "character",
+   "group": "Stone",
+   "summary": "King of Stone; one of the Old Seven and Ajax's friend.",
+   "later": [
+    {
+     "book": 3,
+     "text": "Offers his young son to Flame to die as atonement; Koranos spares the boy and keeps him as a hostage."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "miroslav",
+   "name": "Miroslav",
+   "type": "character",
+   "group": "Stone",
+   "summary": "Tyrislav's nephew, a likely candidate for Stone's next king. Married Cyrena.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "jelena",
+   "name": "Jelena",
+   "type": "character",
+   "group": "Stone",
+   "summary": "Dual-path border girl from the mixed settlements near Erythrae.",
+   "later": [
+    {
+     "book": 3,
+     "text": "Revealed to have killed Ajax and bonded the War Bracer; executed after the community offers her up. Kept private."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "roxana",
+   "name": "Roxana",
+   "type": "character",
+   "group": "Veil",
+   "summary": "Sultaness of Veil; one of the Old Seven.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "aditya",
+   "name": "Aditya",
+   "type": "character",
+   "group": "Veil",
+   "summary": "Roxana's younger brother; Aegina's widower. Not remarrying.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "navis",
+   "name": "Navis",
+   "type": "character",
+   "group": "Veil",
+   "summary": "Veil scholar on the journey; Amihan's partner. Works on the Bloom Relic.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "amihan",
+   "name": "Amihan",
+   "type": "character",
+   "group": "Gale",
+   "summary": "One of the Old Seven; Navis's partner. Works on the Bloom Relic at Flame's court.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "catalina",
+   "name": "Catalina D'Aveline",
+   "type": "character",
+   "group": "Bloom",
+   "summary": "One of the Old Seven; head of the D'Aveline family.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "crown",
+   "name": "Sparton Crown",
+   "type": "relic",
+   "group": "Flame",
+   "summary": "The Sovereign Flame. Rules all ordinary fire.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "earrings",
+   "name": "Helaenic Earrings",
+   "type": "relic",
+   "group": "Flame",
+   "summary": "Listener at the Hearth. Hears through any flame.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "bracer",
+   "name": "War Bracer",
+   "type": "relic",
+   "group": "Flame",
+   "summary": "The Warden. Army-scale firewalls; weaker than it used to be.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "armlet",
+   "name": "Ruby Armlet",
+   "type": "relic",
+   "group": "Flame",
+   "summary": "The Warm Heart. Inner fire that heals and endures.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "pendant",
+   "name": "Almencia's Pendant",
+   "type": "relic",
+   "group": "Flame",
+   "summary": "Keeper of Oaths. Oath-fire; red zircon that shines when bonded.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "ring",
+   "name": "Corinthia's Ring",
+   "type": "relic",
+   "group": "Flame",
+   "summary": "The Revealer. Perception and discernment of physical things.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "old-seven",
+   "name": "The Old Seven",
+   "type": "faction",
+   "group": "",
+   "summary": "Ajax, Juliette, Catalina, Tyrislav, Amihan, Roxana and Navis. Stabilised a Relic crisis; shared a quiet hope of bringing the nations closer.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "valeria",
+   "name": "Valeria of Nestane",
+   "type": "character",
+   "group": "Mantine",
+   "summary": "Rheaelle's lady and Lavrena's mother. A baron's daughter who married the brother of the Count of Nestane; Rheaelle sees her as a daughter.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "philomena",
+   "name": "Philomena of Amyclae",
+   "type": "character",
+   "group": "Crownlands",
+   "summary": "Rheaelle's lady; Narcissa's mother.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "myrtale",
+   "name": "Myrtale of Psophis",
+   "type": "character",
+   "group": "Mantine",
+   "summary": "Rheaelle's lady.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "helectra",
+   "name": "Helectra of Pallasane",
+   "type": "character",
+   "group": "Mantine",
+   "summary": "Rheaelle's lady.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "kallisto",
+   "name": "Kallisto of Archana",
+   "type": "character",
+   "group": "Athene",
+   "summary": "Rheaelle's lady.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "naustica",
+   "name": "Naustica of Thespiae",
+   "type": "character",
+   "group": "Thebes",
+   "summary": "Rheaelle's lady.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "nefeli",
+   "name": "Nefeli of Eleusil",
+   "type": "character",
+   "group": "Athene",
+   "summary": "Juliette's lady; Alystra's mother.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "lucretia",
+   "name": "Lucretia of Asopia",
+   "type": "character",
+   "group": "Sicyon",
+   "summary": "Juliette's lady; Galene's mother.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "annelise",
+   "name": "Annelise of Phylace",
+   "type": "character",
+   "group": "Tegea",
+   "summary": "Juliette's lady. Her mother is from Bloom and married a Tegean viscount.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "demetra",
+   "name": "Demetra of Tennea",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Cassanna's lady and cousin through Helaena; probably married.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "selinna",
+   "name": "Selinna of Corcyra",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Cassanna's lady, married; Hestaria's sister, placed there by Hestaria.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "lucilla-s",
+   "name": "Lucilla of Solygia",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Cassanna's lady, married; Dolessa's daughter.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "nicarra",
+   "name": "Nicarra of Lecheia",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Cassanna's lady; marital status open.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "lucilla-l",
+   "name": "Lucilla of Lyrene",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Hestaria's lady, unmarried.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "faustiana",
+   "name": "Faustiana of Isthmia",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Hestaria's lady, unmarried.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "corinna",
+   "name": "Corinna of Antione",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Hestaria's lady, unmarried; Melinna's cousin, iffy about her being there.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "melinna",
+   "name": "Melinna of Antione",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Hestaria's lady, unmarried; Corinna's cousin, iffy about her being there.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "narcissa",
+   "name": "Narcissa of Amyclae",
+   "type": "character",
+   "group": "Crownlands",
+   "summary": "Ariadne's friend; shares lessons with Ariadne, Ianthe and Cleona.",
+   "later": [],
+   "age": 14,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "alystra",
+   "name": "Alystra of Eleusil",
+   "type": "character",
+   "group": "Athene",
+   "summary": "Ariadne's friend; shares lessons with the royal girls.",
+   "later": [],
+   "age": 13,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "galene",
+   "name": "Galene of Asopia",
+   "type": "character",
+   "group": "Sicyon",
+   "summary": "Ariadne's friend; shares lessons with the royal girls.",
+   "later": [],
+   "age": 13,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "selene",
+   "name": "Selene",
+   "type": "character",
+   "group": "Mantine",
+   "summary": "Vestia's friend; daughter of one of Rheaelle's ladies.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "merope",
+   "name": "Merope",
+   "type": "character",
+   "group": "Mantine",
+   "summary": "Vestia's friend; her family is still open.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "kallira",
+   "name": "Kallira",
+   "type": "character",
+   "group": "Corinth",
+   "summary": "Vestia's friend; would push her toward a Corinthian match.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "thessaly",
+   "name": "Thessaly",
+   "type": "character",
+   "group": "Athene",
+   "summary": "Vestia's friend.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "niobe",
+   "name": "Niobe",
+   "type": "character",
+   "group": "Sicyon",
+   "summary": "Vestia's friend.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "anahira",
+   "name": "Anahira",
+   "type": "character",
+   "group": "Veil",
+   "summary": "Aegina and Aditya's eldest, raised in Veil. Koranos's grandchild.",
+   "later": [],
+   "age": 8,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "arasen",
+   "name": "Arasen",
+   "type": "character",
+   "group": "Veil",
+   "summary": "Aegina and Aditya's son, raised in Veil.",
+   "later": [],
+   "age": 6,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "atara",
+   "name": "Atara",
+   "type": "character",
+   "group": "Veil",
+   "summary": "Aegina and Aditya's youngest; Aegina died at her birth.",
+   "later": [],
+   "age": 4,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "aeraena",
+   "name": "Aeraena",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Aratus and Hestaria's daughter; Cassanna helps educate her.",
+   "later": [],
+   "age": null,
+   "book": 2,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "benedicta",
+   "name": "Benedicta",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Boreas and Cassanna's daughter, born later in the story.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "beatrice",
+   "name": "Beatrice",
+   "type": "character",
+   "group": "Sparton",
+   "summary": "Boreas and Cassanna's daughter, born later in the story.",
+   "later": [],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "chancellor-daughter",
+   "name": "The Chancellor's daughter",
+   "type": "character",
+   "group": "Sicyon",
+   "summary": "The Chancellor's only child; lives in Sicyon. He meant her to marry Hadrian.",
+   "later": [
+    {
+     "book": 4,
+     "text": "Named heir to Sicyon once Hadrian becomes King Consort."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  },
+  {
+   "id": "tyrislav-son",
+   "name": "Tyrislav's son",
+   "type": "character",
+   "group": "Stone",
+   "summary": "Tyrislav's young son.",
+   "later": [
+    {
+     "book": 3,
+     "text": "Offered to Flame as atonement for Ajax; spared and kept as a hostage at court."
+    }
+   ],
+   "age": null,
+   "book": null,
+   "notes": "",
+   "tags": []
+  }
+ ],
+ "links": [
+  {
+   "id": "l1",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "gaiane",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l2",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "gaiane",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l3",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "ajax",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l4",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "ajax",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l5",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "boreas",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l6",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "boreas",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l7",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "maera",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l8",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "maera",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l9",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "aegina",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l10",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "aegina",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l11",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "aratus",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l12",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "aratus",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l13",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "cyrena",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l14",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "cyrena",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l15",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "evadne",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l16",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "evadne",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l17",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "thalia",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l18",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "thalia",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l19",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "vestia",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l20",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "vestia",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l21",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "ianthe",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l22",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "ianthe",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l23",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "cleona",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l24",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "cleona",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l25",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "melina",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l26",
+   "from": "rheaelle",
+   "type": "parent of",
+   "to": "melina",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l27",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "aphria",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l28",
+   "from": "philarra",
+   "type": "parent of",
+   "to": "aphria",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l29",
+   "from": "koranos",
+   "type": "parent of",
+   "to": "dolessa",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l30",
+   "from": "philarra",
+   "type": "parent of",
+   "to": "dolessa",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l31",
+   "from": "ajax",
+   "type": "parent of",
+   "to": "rhielle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l32",
+   "from": "juliette",
+   "type": "parent of",
+   "to": "rhielle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l33",
+   "from": "ajax",
+   "type": "parent of",
+   "to": "ariadne",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l34",
+   "from": "juliette",
+   "type": "parent of",
+   "to": "ariadne",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l35",
+   "from": "ajax",
+   "type": "parent of",
+   "to": "hebeline",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l36",
+   "from": "juliette",
+   "type": "parent of",
+   "to": "hebeline",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l37",
+   "from": "boreas",
+   "type": "parent of",
+   "to": "castor",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l38",
+   "from": "cassanna",
+   "type": "parent of",
+   "to": "castor",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l39",
+   "from": "boreas",
+   "type": "parent of",
+   "to": "cadmus",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l40",
+   "from": "cassanna",
+   "type": "parent of",
+   "to": "cadmus",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l41",
+   "from": "boreas",
+   "type": "parent of",
+   "to": "caenaeus",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l42",
+   "from": "cassanna",
+   "type": "parent of",
+   "to": "caenaeus",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l43",
+   "from": "boreas",
+   "type": "parent of",
+   "to": "bernice",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l44",
+   "from": "cassanna",
+   "type": "parent of",
+   "to": "bernice",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l45",
+   "from": "gd-corinth",
+   "type": "parent of",
+   "to": "cassanna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l46",
+   "from": "helaena",
+   "type": "parent of",
+   "to": "cassanna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l47",
+   "from": "gd-corinth",
+   "type": "parent of",
+   "to": "lysander",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l48",
+   "from": "helaena",
+   "type": "parent of",
+   "to": "lysander",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l49",
+   "from": "gd-corinth",
+   "type": "parent of",
+   "to": "penelope",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l50",
+   "from": "helaena",
+   "type": "parent of",
+   "to": "penelope",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l51",
+   "from": "gd-corinth",
+   "type": "parent of",
+   "to": "theophania",
+   "label": "by a secondary wife",
+   "book": null
+  },
+  {
+   "id": "l52",
+   "from": "gd-corinth",
+   "type": "parent of",
+   "to": "sebastan",
+   "label": "by a secondary wife",
+   "book": null
+  },
+  {
+   "id": "l53",
+   "from": "apollon",
+   "type": "parent of",
+   "to": "meletios",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l54",
+   "from": "apollon",
+   "type": "parent of",
+   "to": "hespera",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l55",
+   "from": "apollon",
+   "type": "parent of",
+   "to": "heliaena",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l56",
+   "from": "koranos",
+   "type": "spouse of",
+   "to": "rheaelle",
+   "label": "queen",
+   "book": null
+  },
+  {
+   "id": "l57",
+   "from": "philarra",
+   "type": "secondary wife of",
+   "to": "koranos",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l58",
+   "from": "ajax",
+   "type": "spouse of",
+   "to": "juliette",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l59",
+   "from": "boreas",
+   "type": "spouse of",
+   "to": "cassanna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l60",
+   "from": "aratus",
+   "type": "spouse of",
+   "to": "hestaria",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l61",
+   "from": "gaiane",
+   "type": "spouse of",
+   "to": "amphion",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l62",
+   "from": "cyrena",
+   "type": "spouse of",
+   "to": "miroslav",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l63",
+   "from": "evadne",
+   "type": "spouse of",
+   "to": "augustus",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l64",
+   "from": "aegina",
+   "type": "spouse of",
+   "to": "aditya",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l65",
+   "from": "helaena",
+   "type": "spouse of",
+   "to": "gd-corinth",
+   "label": "primary wife",
+   "book": null
+  },
+  {
+   "id": "l66",
+   "from": "oryon",
+   "type": "spouse of",
+   "to": "heliaena",
+   "label": "Book 3–4",
+   "book": 3
+  },
+  {
+   "id": "l67",
+   "from": "vestia",
+   "type": "spouse of",
+   "to": "hadrian",
+   "label": "Book 4",
+   "book": 4
+  },
+  {
+   "id": "l68",
+   "from": "ariadne",
+   "type": "spouse of",
+   "to": "meletios",
+   "label": "Book 4",
+   "book": 4
+  },
+  {
+   "id": "l69",
+   "from": "myrrihina",
+   "type": "secondary wife of",
+   "to": "franciscus",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l70",
+   "from": "thalia",
+   "type": "betrothed to",
+   "to": "miroslav",
+   "label": "broken",
+   "book": null
+  },
+  {
+   "id": "l71",
+   "from": "oryon",
+   "type": "courts",
+   "to": "vestia",
+   "label": "Books 1–3",
+   "book": 1
+  },
+  {
+   "id": "l72",
+   "from": "hadrian",
+   "type": "courts",
+   "to": "vestia",
+   "label": "Book 3",
+   "book": 3
+  },
+  {
+   "id": "l73",
+   "from": "koranos",
+   "type": "twin of",
+   "to": "theiane",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l74",
+   "from": "cyrena",
+   "type": "twin of",
+   "to": "evadne",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l75",
+   "from": "castor",
+   "type": "twin of",
+   "to": "cadmus",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l76",
+   "from": "philarra",
+   "type": "sibling of",
+   "to": "gd-corinth",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l77",
+   "from": "iaphetus",
+   "type": "sibling of",
+   "to": "rheaelle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l78",
+   "from": "tethyra",
+   "type": "sibling of",
+   "to": "koranos",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l79",
+   "from": "roxana",
+   "type": "sibling of",
+   "to": "aditya",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l80",
+   "from": "marguerite",
+   "type": "sibling of",
+   "to": "juliette",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l81",
+   "from": "chancellor",
+   "type": "adopted",
+   "to": "hadrian",
+   "label": "",
+   "book": 3
+  },
+  {
+   "id": "l82",
+   "from": "tyrislav",
+   "type": "uncle of",
+   "to": "miroslav",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l83",
+   "from": "koranos",
+   "type": "bears",
+   "to": "crown",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l84",
+   "from": "rheaelle",
+   "type": "bears",
+   "to": "earrings",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l85",
+   "from": "boreas",
+   "type": "bears",
+   "to": "armlet",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l86",
+   "from": "ajax",
+   "type": "bears",
+   "to": "bracer",
+   "label": "until his death",
+   "book": null
+  },
+  {
+   "id": "l87",
+   "from": "jelena",
+   "type": "bears",
+   "to": "bracer",
+   "label": "Book 3, privately",
+   "book": 3
+  },
+  {
+   "id": "l88",
+   "from": "vestia",
+   "type": "bears",
+   "to": "pendant",
+   "label": "from Book 1",
+   "book": 1
+  },
+  {
+   "id": "l89",
+   "from": "ariadne",
+   "type": "bears",
+   "to": "ring",
+   "label": "Book 4",
+   "book": 4
+  },
+  {
+   "id": "l90",
+   "from": "rhielle",
+   "type": "failed trial",
+   "to": "pendant",
+   "label": "Book 1",
+   "book": 1
+  },
+  {
+   "id": "l91",
+   "from": "corinth",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l92",
+   "from": "athene",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l93",
+   "from": "thebes",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l94",
+   "from": "tegea",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l95",
+   "from": "mantine",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l96",
+   "from": "olbia",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l97",
+   "from": "olynthos",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l98",
+   "from": "megara",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l99",
+   "from": "erythrae",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l100",
+   "from": "sicyon",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l101",
+   "from": "crownlands",
+   "type": "part of",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l102",
+   "from": "sparton",
+   "type": "rules",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l103",
+   "from": "neleonid",
+   "type": "cadet of",
+   "to": "sparton",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l104",
+   "from": "virelle",
+   "type": "part of",
+   "to": "bloom",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l105",
+   "from": "gd-corinth",
+   "type": "rules",
+   "to": "corinth",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l106",
+   "from": "apollon",
+   "type": "rules",
+   "to": "athene",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l107",
+   "from": "franciscus",
+   "type": "rules",
+   "to": "tegea",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l108",
+   "from": "iaphetus",
+   "type": "rules",
+   "to": "mantine",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l109",
+   "from": "oryon",
+   "type": "rules",
+   "to": "olynthos",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l110",
+   "from": "polyhymnia",
+   "type": "rules",
+   "to": "erythrae",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l111",
+   "from": "chancellor",
+   "type": "rules",
+   "to": "sicyon",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l112",
+   "from": "koranos",
+   "type": "rules",
+   "to": "flame",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l113",
+   "from": "tyrislav",
+   "type": "rules",
+   "to": "stone",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l114",
+   "from": "roxana",
+   "type": "rules",
+   "to": "veil",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l115",
+   "from": "catalina",
+   "type": "member of",
+   "to": "bloom",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l116",
+   "from": "amphion",
+   "type": "heir of",
+   "to": "thebes",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l117",
+   "from": "lysander",
+   "type": "heir of",
+   "to": "corinth",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l118",
+   "from": "asteria",
+   "type": "heir of",
+   "to": "erythrae",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l119",
+   "from": "hadrian",
+   "type": "heir of",
+   "to": "sicyon",
+   "label": "",
+   "book": 3
+  },
+  {
+   "id": "l120",
+   "from": "polyhymnia",
+   "type": "parent of",
+   "to": "asteria",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l121",
+   "from": "zethus",
+   "type": "member of",
+   "to": "thebes",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l122",
+   "from": "augustus",
+   "type": "member of",
+   "to": "megara",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l123",
+   "from": "lavrena",
+   "type": "member of",
+   "to": "mantine",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l124",
+   "from": "hermaia",
+   "type": "member of",
+   "to": "neleonid",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l125",
+   "from": "hermaia",
+   "type": "friend of",
+   "to": "vestia",
+   "label": "closest friend",
+   "book": null
+  },
+  {
+   "id": "l126",
+   "from": "lavrena",
+   "type": "friend of",
+   "to": "rhielle",
+   "label": "only real friend",
+   "book": null
+  },
+  {
+   "id": "l127",
+   "from": "elvander",
+   "type": "companion of",
+   "to": "rhielle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l128",
+   "from": "cadmus",
+   "type": "companion of",
+   "to": "rhielle",
+   "label": "Stone mission, Book 3",
+   "book": 3
+  },
+  {
+   "id": "l129",
+   "from": "jelena",
+   "type": "killed",
+   "to": "ajax",
+   "label": "",
+   "book": 3
+  },
+  {
+   "id": "l130",
+   "from": "asteria",
+   "type": "blames",
+   "to": "stone",
+   "label": "",
+   "book": 1
+  },
+  {
+   "id": "l131",
+   "from": "hestaria",
+   "type": "supports",
+   "to": "cassanna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l132",
+   "from": "corinth",
+   "type": "backs",
+   "to": "boreas",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l133",
+   "from": "athene",
+   "type": "backs",
+   "to": "rhielle",
+   "label": "for Ariadne–Meletios",
+   "book": null
+  },
+  {
+   "id": "l134",
+   "from": "hespera",
+   "type": "married into",
+   "to": "veil",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l135",
+   "from": "ajax",
+   "type": "member of",
+   "to": "old-seven",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l136",
+   "from": "juliette",
+   "type": "member of",
+   "to": "old-seven",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l137",
+   "from": "catalina",
+   "type": "member of",
+   "to": "old-seven",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l138",
+   "from": "tyrislav",
+   "type": "member of",
+   "to": "old-seven",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l139",
+   "from": "amihan",
+   "type": "member of",
+   "to": "old-seven",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l140",
+   "from": "roxana",
+   "type": "member of",
+   "to": "old-seven",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l141",
+   "from": "navis",
+   "type": "member of",
+   "to": "old-seven",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l142",
+   "from": "amihan",
+   "type": "partner of",
+   "to": "navis",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l143",
+   "from": "valeria",
+   "type": "lady to",
+   "to": "rheaelle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l144",
+   "from": "philomena",
+   "type": "lady to",
+   "to": "rheaelle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l145",
+   "from": "myrtale",
+   "type": "lady to",
+   "to": "rheaelle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l146",
+   "from": "helectra",
+   "type": "lady to",
+   "to": "rheaelle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l147",
+   "from": "kallisto",
+   "type": "lady to",
+   "to": "rheaelle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l148",
+   "from": "naustica",
+   "type": "lady to",
+   "to": "rheaelle",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l149",
+   "from": "nefeli",
+   "type": "lady to",
+   "to": "juliette",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l150",
+   "from": "lucretia",
+   "type": "lady to",
+   "to": "juliette",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l151",
+   "from": "annelise",
+   "type": "lady to",
+   "to": "juliette",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l152",
+   "from": "demetra",
+   "type": "lady to",
+   "to": "cassanna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l153",
+   "from": "selinna",
+   "type": "lady to",
+   "to": "cassanna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l154",
+   "from": "lucilla-s",
+   "type": "lady to",
+   "to": "cassanna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l155",
+   "from": "nicarra",
+   "type": "lady to",
+   "to": "cassanna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l156",
+   "from": "lucilla-l",
+   "type": "lady to",
+   "to": "hestaria",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l157",
+   "from": "faustiana",
+   "type": "lady to",
+   "to": "hestaria",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l158",
+   "from": "corinna",
+   "type": "lady to",
+   "to": "hestaria",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l159",
+   "from": "melinna",
+   "type": "lady to",
+   "to": "hestaria",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l160",
+   "from": "hestaria",
+   "type": "lady to",
+   "to": "cassanna",
+   "label": "formerly, before her marriage",
+   "book": null
+  },
+  {
+   "id": "l161",
+   "from": "valeria",
+   "type": "parent of",
+   "to": "lavrena",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l162",
+   "from": "philomena",
+   "type": "parent of",
+   "to": "narcissa",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l163",
+   "from": "nefeli",
+   "type": "parent of",
+   "to": "alystra",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l164",
+   "from": "lucretia",
+   "type": "parent of",
+   "to": "galene",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l165",
+   "from": "dolessa",
+   "type": "parent of",
+   "to": "lucilla-s",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l166",
+   "from": "selinna",
+   "type": "sibling of",
+   "to": "hestaria",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l167",
+   "from": "demetra",
+   "type": "cousin of",
+   "to": "cassanna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l168",
+   "from": "corinna",
+   "type": "cousin of",
+   "to": "melinna",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l169",
+   "from": "narcissa",
+   "type": "friend of",
+   "to": "ariadne",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l170",
+   "from": "alystra",
+   "type": "friend of",
+   "to": "ariadne",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l171",
+   "from": "galene",
+   "type": "friend of",
+   "to": "ariadne",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l172",
+   "from": "selene",
+   "type": "friend of",
+   "to": "vestia",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l173",
+   "from": "merope",
+   "type": "friend of",
+   "to": "vestia",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l174",
+   "from": "kallira",
+   "type": "friend of",
+   "to": "vestia",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l175",
+   "from": "thessaly",
+   "type": "friend of",
+   "to": "vestia",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l176",
+   "from": "niobe",
+   "type": "friend of",
+   "to": "vestia",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l177",
+   "from": "aegina",
+   "type": "parent of",
+   "to": "anahira",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l178",
+   "from": "aditya",
+   "type": "parent of",
+   "to": "anahira",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l179",
+   "from": "aegina",
+   "type": "parent of",
+   "to": "arasen",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l180",
+   "from": "aditya",
+   "type": "parent of",
+   "to": "arasen",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l181",
+   "from": "aegina",
+   "type": "parent of",
+   "to": "atara",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l182",
+   "from": "aditya",
+   "type": "parent of",
+   "to": "atara",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l183",
+   "from": "aratus",
+   "type": "parent of",
+   "to": "aeraena",
+   "label": "Book 2",
+   "book": 2
+  },
+  {
+   "id": "l184",
+   "from": "hestaria",
+   "type": "parent of",
+   "to": "aeraena",
+   "label": "Book 2",
+   "book": 2
+  },
+  {
+   "id": "l185",
+   "from": "boreas",
+   "type": "parent of",
+   "to": "benedicta",
+   "label": "later",
+   "book": null
+  },
+  {
+   "id": "l186",
+   "from": "cassanna",
+   "type": "parent of",
+   "to": "benedicta",
+   "label": "later",
+   "book": null
+  },
+  {
+   "id": "l187",
+   "from": "boreas",
+   "type": "parent of",
+   "to": "beatrice",
+   "label": "later",
+   "book": null
+  },
+  {
+   "id": "l188",
+   "from": "cassanna",
+   "type": "parent of",
+   "to": "beatrice",
+   "label": "later",
+   "book": null
+  },
+  {
+   "id": "l189",
+   "from": "chancellor",
+   "type": "parent of",
+   "to": "chancellor-daughter",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l190",
+   "from": "chancellor-daughter",
+   "type": "heir of",
+   "to": "sicyon",
+   "label": "Book 4",
+   "book": 4
+  },
+  {
+   "id": "l191",
+   "from": "tyrislav",
+   "type": "parent of",
+   "to": "tyrislav-son",
+   "label": "",
+   "book": null
+  },
+  {
+   "id": "l192",
+   "from": "tyrislav-son",
+   "type": "hostage in",
+   "to": "flame",
+   "label": "Book 3",
+   "book": 3
+  },
+  {
+   "id": "l193",
+   "from": "vestia",
+   "type": "rules",
+   "to": "flame",
+   "label": "Book 4, queen",
+   "book": 4
+  }
+ ]
+}
